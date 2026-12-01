@@ -1,0 +1,49 @@
+{
+  "normalRanges": [
+    {
+      "id": "BAD",
+      "min": 0,
+      "max": 39,
+      "title": "[BAD] Fiesta",
+      "summary": "Few guests, hungry and unhappy. The town is disappointed."
+    },
+    {
+      "id": "MEH",
+      "min": 40,
+      "max": 64,
+      "title": "[MEH] Fiesta",
+      "summary": "It happened, but it was forgettable."
+    },
+    {
+      "id": "GOOD",
+      "min": 65,
+      "max": 84,
+      "title": "[GOOD] Fiesta",
+      "summary": "A good celebration and everyone goes home happy."
+    },
+    {
+      "id": "BEST",
+      "min": 85,
+      "max": 100,
+      "title": "[BEST] Fiesta",
+      "summary": "The town talks about it for years."
+    }
+  ],
+  "secretEndings": [
+    {
+      "id": "Ambulance Fiesta",
+      "priority": 1,
+      "trigger": "An allergen is served to 3 or more allergic guests."
+    },
+    {
+      "id": "Walang Fiesta",
+      "priority": 2,
+      "trigger": "The player spends 0 AP all week."
+    },
+    {
+      "id": "Lechon Lang",
+      "priority": 3,
+      "trigger": "Lechon is the only dish served."
+    }
+  ]
+}

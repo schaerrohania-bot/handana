@@ -1,0 +1,17 @@
+// All game code. Only the `ui` package touches libGDX rendering; everything else is plain Java
+// so it can be unit tested without opening a window.
+dependencies {
+    api "com.badlogicgames.gdx:gdx:$gdxVersion"
+    implementation "com.google.code.gson:gson:$gsonVersion"
+
+    testImplementation platform("org.junit:junit-bom:$junitVersion")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    // Tests read the real data files from ../assets/data (the working dir is the core/ folder).
+    workingDir = projectDir
+    testLogging { events 'failed'; exceptionFormat 'full' }
+}
