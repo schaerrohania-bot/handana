@@ -1,0 +1,62 @@
+{
+  "dailyChancePercent": 30,
+  "guaranteed": [
+    {
+      "id": "Bagyo",
+      "isGood": false
+    },
+    {
+      "id": "ViralPost",
+      "isGood": false,
+      "extraVisitors": 15,
+      "shopCostMultiplier": 1.3,
+      "talentCancelRollMax": 5,
+      "backupCostMultiplier": 2.0
+    },
+    {
+      "id": "ElectionTakeover",
+      "isGood": true,
+      "candidatePenalty": -6,
+      "neutralBonus": 5
+    }
+  ],
+  "daily": [
+    {
+      "id": "ShopOutOfStock",
+      "isGood": false
+    },
+    {
+      "id": "PriceHike",
+      "isGood": false,
+      "multiplier": 1.2
+    },
+    {
+      "id": "SurpriseDiscount",
+      "isGood": true,
+      "multiplier": 0.8
+    },
+    {
+      "id": "DecorationBreaks",
+      "isGood": false
+    },
+    {
+      "id": "TalentCancels",
+      "isGood": false
+    },
+    {
+      "id": "RelativeFavor",
+      "isGood": true
+    },
+    {
+      "id": "PowerOutage",
+      "isGood": false,
+      "endsAfterNoon": true
+    },
+    {
+      "id": "RandomDonation",
+      "isGood": true,
+      "diceSides": 20,
+      "apMultiplier": 3
+    }
+  ]
+}

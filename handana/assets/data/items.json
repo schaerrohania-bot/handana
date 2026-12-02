@@ -1,0 +1,455 @@
+[
+  {
+    "category": "dish",
+    "name": "Spaghetti",
+    "source": "GS",
+    "cost": 7,
+    "allergens": [
+      "Wheat"
+    ],
+    "likedBy": [
+      "Child"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Carbonara",
+    "source": "OS",
+    "cost": 15,
+    "allergens": [
+      "Wheat",
+      "Milk",
+      "Egg"
+    ],
+    "likedBy": [
+      "Teen"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Buko Pandan",
+    "source": "PB",
+    "cost": 10,
+    "allergens": [],
+    "likedBy": [
+      "Teen",
+      "Adult",
+      "Elder"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Pancit Bihon",
+    "source": "GS",
+    "cost": 8,
+    "allergens": [
+      "Soy",
+      "Shellfish"
+    ],
+    "likedBy": [
+      "Elder"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Macaroni Salad",
+    "source": "OS",
+    "cost": 14,
+    "allergens": [
+      "Wheat",
+      "Milk",
+      "Egg"
+    ],
+    "likedBy": [
+      "Teen",
+      "Adult"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Leche Flan",
+    "source": "GS",
+    "cost": 8,
+    "allergens": [
+      "Milk",
+      "Egg"
+    ],
+    "likedBy": [
+      "Child",
+      "Elder"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Puto",
+    "source": "PB",
+    "cost": 9,
+    "allergens": [],
+    "likedBy": [
+      "Elder"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Pork Barbeque",
+    "source": "PB",
+    "cost": 12,
+    "allergens": [],
+    "likedBy": [
+      "Child",
+      "Teen",
+      "Adult"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Buttered Chicken",
+    "source": "GS",
+    "cost": 9,
+    "allergens": [
+      "Milk"
+    ],
+    "likedBy": [
+      "Adult"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Pork Lumpia",
+    "source": "GS",
+    "cost": 7,
+    "allergens": [
+      "Wheat",
+      "Egg"
+    ],
+    "likedBy": [
+      "Child",
+      "Teen"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Fresh Lumpia",
+    "source": "OS",
+    "cost": 15,
+    "allergens": [
+      "Peanut",
+      "Wheat"
+    ],
+    "likedBy": [
+      "Elder"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Caldereta",
+    "source": "OS",
+    "cost": 18,
+    "allergens": [
+      "Peanut"
+    ],
+    "likedBy": [
+      "Adult",
+      "Elder"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Sisig",
+    "source": "GS",
+    "cost": 9,
+    "allergens": [
+      "Soy"
+    ],
+    "likedBy": [
+      "Adult"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Lechon",
+    "source": "OS",
+    "cost": 30,
+    "allergens": [],
+    "likedBy": [
+      "Everyone"
+    ],
+    "portions": 10
+  },
+  {
+    "category": "dish",
+    "name": "Bicol Express",
+    "source": "GS",
+    "cost": 8,
+    "allergens": [
+      "Shellfish"
+    ],
+    "likedBy": [
+      "Adult",
+      "Elder"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Fruit Salad",
+    "source": "PB",
+    "cost": 10,
+    "allergens": [],
+    "likedBy": [
+      "Child",
+      "Teen"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Pork Adobo",
+    "source": "PB",
+    "cost": 8,
+    "allergens": [],
+    "likedBy": [
+      "Teen",
+      "Adult",
+      "Elder"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Buttered Shrimp",
+    "source": "GS",
+    "cost": 16,
+    "allergens": [
+      "Shellfish",
+      "Milk"
+    ],
+    "likedBy": [
+      "Teen",
+      "Adult"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Kansi",
+    "source": "PB",
+    "cost": 11,
+    "allergens": [],
+    "likedBy": [
+      "Adult",
+      "Elder"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Oysters",
+    "source": "OS",
+    "cost": 12,
+    "allergens": [
+      "Shellfish"
+    ],
+    "likedBy": [
+      "Adult"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Ice Cream",
+    "source": "OS",
+    "cost": 9,
+    "allergens": [
+      "Milk",
+      "Egg"
+    ],
+    "likedBy": [
+      "Child",
+      "Teen",
+      "Adult"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Estofado",
+    "source": "PB",
+    "cost": 11,
+    "allergens": [],
+    "likedBy": [
+      "Adult",
+      "Elder"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Dinuguan",
+    "source": "PB",
+    "cost": 8,
+    "allergens": [],
+    "likedBy": [
+      "Adult",
+      "Elder"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Valenciana",
+    "source": "PB",
+    "cost": 17,
+    "allergens": [],
+    "likedBy": [
+      "Child",
+      "Teen",
+      "Elder"
+    ]
+  },
+  {
+    "category": "dish",
+    "name": "Mango Graham",
+    "source": "GS",
+    "cost": 10,
+    "allergens": [
+      "Milk",
+      "Wheat"
+    ],
+    "likedBy": [
+      "Child",
+      "Teen",
+      "Adult"
+    ]
+  },
+  {
+    "category": "decoration",
+    "name": "Plastic Chair & Table Set",
+    "source": "D1/D2",
+    "cost": 8,
+    "d2Cost": 10,
+    "durabilityD1": "LOW",
+    "durabilityD2": "MEDIUM",
+    "seats": 5,
+    "countsAsKind": true
+  },
+  {
+    "category": "decoration",
+    "name": "Wooden Chair & Table Set",
+    "source": "D2",
+    "cost": 13,
+    "durability": "HIGH",
+    "seats": 5,
+    "countsAsKind": true
+  },
+  {
+    "category": "decoration",
+    "name": "Candelabras",
+    "source": "D1/D2",
+    "cost": 10,
+    "d2Cost": 13,
+    "durabilityD1": "LOW",
+    "durabilityD2": "HIGH",
+    "seats": 0,
+    "countsAsKind": true
+  },
+  {
+    "category": "decoration",
+    "name": "Wax Candles",
+    "source": "D1/D2",
+    "cost": 8,
+    "d2Cost": 10,
+    "durabilityD1": "LOW",
+    "durabilityD2": "MEDIUM",
+    "seats": 0,
+    "countsAsKind": true
+  },
+  {
+    "category": "decoration",
+    "name": "Balloon Arch",
+    "source": "D1",
+    "cost": 13,
+    "durability": "LOW",
+    "seats": 0,
+    "countsAsKind": true
+  },
+  {
+    "category": "decoration",
+    "name": "Canopy Tent",
+    "source": "D2",
+    "cost": 16,
+    "durability": "HIGH",
+    "seats": 0,
+    "countsAsKind": true
+  },
+  {
+    "category": "decoration",
+    "name": "Fresh Flowers & Sampaguita Garlands",
+    "source": "D2",
+    "cost": 10,
+    "durability": "LOW",
+    "seats": 0,
+    "countsAsKind": true
+  },
+  {
+    "category": "decoration",
+    "name": "Plastic Flowers",
+    "source": "D1",
+    "cost": 6,
+    "durability": "HIGH",
+    "seats": 0,
+    "countsAsKind": true
+  },
+  {
+    "category": "decoration",
+    "name": "String and Stage Lights",
+    "source": "D1",
+    "cost": 12,
+    "durability": "MEDIUM",
+    "seats": 0,
+    "countsAsKind": true
+  },
+  {
+    "category": "decoration",
+    "name": "Paper Banderitas",
+    "source": "D1",
+    "cost": 10,
+    "durability": "LOW",
+    "seats": 0,
+    "countsAsKind": true
+  },
+  {
+    "category": "decoration",
+    "name": "Cloth Banderitas",
+    "source": "D2",
+    "cost": 15,
+    "durability": "HIGH",
+    "seats": 0,
+    "countsAsKind": true
+  },
+  {
+    "category": "decoration",
+    "name": "Pabitin Materials",
+    "source": "D1",
+    "cost": 8,
+    "durability": "LOW",
+    "seats": 0,
+    "countsAsKind": false
+  },
+  {
+    "category": "decoration",
+    "name": "Karaoke",
+    "source": "D1",
+    "cost": 12,
+    "durability": "LOW",
+    "seats": 0,
+    "countsAsKind": false
+  },
+  {
+    "category": "talent",
+    "name": "Local Artist",
+    "source": "Phone",
+    "cost": 10,
+    "backupCost": 20,
+    "celebrity": false
+  },
+  {
+    "category": "talent",
+    "name": "Celebrity",
+    "source": "Phone",
+    "cost": 25,
+    "backupCost": 50,
+    "celebrity": true
+  }
+]

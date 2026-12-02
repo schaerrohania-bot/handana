@@ -1,0 +1,15 @@
+package com.handana.engine.dice;
+
+import com.handana.annotations.Author;
+import com.handana.engine.contracts.Roller;
+import java.util.Random;
+
+@Author(name = "TBD", date = "2026-12-01")
+public class NormalRoller implements Roller {
+    private final Random random = new Random();
+
+    @Override
+    public int roll(int sides) {
+        return random.nextInt(sides) + 1;
+    }
+}

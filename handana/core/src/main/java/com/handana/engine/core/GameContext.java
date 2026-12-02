@@ -1,0 +1,167 @@
+package com.handana.engine.core;
+
+import com.handana.annotations.Author;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.handana.data.GameData;
+import com.handana.engine.contracts.GameObserver;
+import com.handana.engine.contracts.Roller;
+import com.handana.engine.contracts.Savable;
+import com.handana.engine.dice.NormalRoller;
+import com.handana.engine.dice.StarTable;
+import com.handana.engine.pricing.PriceCalculator;
+import com.handana.engine.time.DayScheduler;
+import com.handana.engine.time.DeliveryQueue;
+import com.handana.engine.time.Phase;
+import com.handana.model.items.Item;
+import com.handana.model.npcs.NPC;
+import com.handana.model.places.Place;
+import com.handana.model.places.Shop;
+import com.handana.model.places.WorldMap;
+import com.handana.model.plan.FiestaPlan;
+import com.handana.model.plan.ToDoList;
+import com.handana.model.player.Player;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+/** Everything one running game needs, handed to actions and events so they never reach for globals. */
+@Author(name = "TBD", date = "2026-12-01")
+public class GameContext implements Savable {
+    private static final Gson GSON = new Gson();
+
+    private final GameData data;
+    private final Player player;
+    private final FiestaPlan plan;
+    private final DayScheduler scheduler;
+    private final PriceCalculator priceCalculator;
+    private final DeliveryQueue deliveryQueue;
+    private final StarTable starTable;
+    private final WorldMap world;
+    private final ToDoList toDoList;
+    private final List<GameObserver> observers = new ArrayList<>();
+    private final Roller eventRoller = new NormalRoller();
+    private Roller rollerOverride;
+    private Place currentPlace;
+    private int storyPoints;
+    private int missedFavors;
+    private int totalApSpent;
+    private double eventScale = 1.0;
+    private boolean talentCancelRisk;
+    private boolean sleepRequested;
+    private FavorGenerator.FavorRequest pendingFavor;
+
+    public GameContext(GameData data, Player player, FiestaPlan plan, DayScheduler scheduler,
+                       PriceCalculator priceCalculator, DeliveryQueue deliveryQueue, StarTable starTable,
+                       WorldMap world) {
+        this.data = data;
+        this.player = player;
+        this.plan = plan;
+        this.scheduler = scheduler;
+        this.priceCalculator = priceCalculator;
+        this.deliveryQueue = deliveryQueue;
+        this.starTable = starTable;
+        this.world = world;
+        this.currentPlace = world.getHome();
+        this.toDoList = new ToDoList(plan);
+        this.observers.add(toDoList);
+    }
+
+    /** Standard wiring for a new game. */
+    public static GameContext create(GameData data, Player player) {
+        return new GameContext(data, player, new FiestaPlan(data), new DayScheduler(),
+            PriceCalculator.forArchetype(player.getArchetype()), new DeliveryQueue(data), new StarTable(),
+            new WorldMap(data.getVendors()));
+    }
+
+    public void addObserver(GameObserver observer) { observers.add(observer); }
+
+    public void notifyObservers(Object event) {
+        for (GameObserver o : observers) o.onChange(event);
+    }
+
+    // ---- dice -------------------------------------------------------------------------------------------
+    /** The player's dice (best-of-two for IDGAF): wake-up, quality stars, talent rolls. */
+    public Roller getRoller() { return rollerOverride != null ? rollerOverride : player.getArchetype().getRoller(); }
+    /** Dice for random events. IDGAF's lucky dice do not apply to daily events (design doc 1.6). */
+    public Roller getEventRoller() { return rollerOverride != null ? rollerOverride : eventRoller; }
+    /** Tests: force every roll. */
+    public void useRoller(Roller roller) { this.rollerOverride = roller; }
+
+    // ---- daily event scaling (IDGAF) -------------------------------------------------------------------
+    public double getEventScale() { return eventScale; }
+    public void setEventScale(double eventScale) { this.eventScale = eventScale; }
+
+    /** For "all or nothing" effects: at scale 0.5 the effect only happens half the time. */
+    public boolean passesEventScale() {
+        return eventScale >= 1.0 || getEventRoller().roll(100) <= eventScale * 100;
+    }
+
+    // ---- favors ----------------------------------------------------------------------------------------
+    /** Creates today's favor request from someone who is around, asking for something from an open shop. */
+    public void offerFavor(boolean mandatory) {
+        Phase phase = scheduler.getCurrentPhase(player);
+        List<NPC> askers = new ArrayList<>();
+        data.getLocals().stream().filter(n -> n.isAvailable(phase)).forEach(askers::add);
+        List<Item> items = new ArrayList<>();
+        for (Shop shop : world.getShops()) {
+            if (shop.isAvailable(phase)) items.addAll(data.itemsSoldAt(shop.getSourceCode()));
+        }
+        pendingFavor = new FavorGenerator().generate(askers, items, getEventRoller(), mandatory).orElse(null);
+        if (pendingFavor != null) {
+            notifyObservers(pendingFavor.requester().getName() + " asks for a favor: "
+                + pendingFavor.requestedItem().getName());
+        }
+    }
+
+    public Optional<FavorGenerator.FavorRequest> getPendingFavor() { return Optional.ofNullable(pendingFavor); }
+    public void clearPendingFavor() { pendingFavor = null; }
+
+    // ---- simple state ----------------------------------------------------------------------------------
+    public GameData getData() { return data; }
+    public Player getPlayer() { return player; }
+    public FiestaPlan getPlan() { return plan; }
+    public DayScheduler getScheduler() { return scheduler; }
+    public PriceCalculator getPriceCalculator() { return priceCalculator; }
+    public DeliveryQueue getDeliveryQueue() { return deliveryQueue; }
+    public StarTable getStarTable() { return starTable; }
+    public WorldMap getWorld() { return world; }
+    public ToDoList getToDoList() { return toDoList; }
+    public Place getCurrentPlace() { return currentPlace; }
+    public void setCurrentPlace(Place currentPlace) { this.currentPlace = currentPlace; }
+    public int getStoryPoints() { return storyPoints; }
+    public void addStoryPoints(int pts) { this.storyPoints += pts; }
+    public int getMissedFavors() { return missedFavors; }
+    public void incrementMissedFavors() { this.missedFavors++; }
+    public int getTotalApSpent() { return totalApSpent; }
+    public void recordApSpent(int ap) { this.totalApSpent += ap; }
+    public boolean isTalentCancelRisk() { return talentCancelRisk; }
+    public void setTalentCancelRisk(boolean risk) { this.talentCancelRisk = risk; }
+    public boolean isSleepRequested() { return sleepRequested; }
+    public void setSleepRequested(boolean requested) { this.sleepRequested = requested; }
+
+    // ---- saving ----------------------------------------------------------------------------------------
+    // TODO(save-v2): today's pending favor is not saved; a mandatory favor is dropped if you load mid-day.
+    @Override
+    public String toJson() {
+        JsonObject o = new JsonObject();
+        o.addProperty("storyPoints", storyPoints);
+        o.addProperty("missedFavors", missedFavors);
+        o.addProperty("totalApSpent", totalApSpent);
+        o.addProperty("talentCancelRisk", talentCancelRisk);
+        o.addProperty("place", currentPlace.getId());
+        return GSON.toJson(o);
+    }
+
+    @Override
+    public void fromJson(String json) {
+        JsonObject o = GSON.fromJson(json, JsonObject.class);
+        storyPoints = o.get("storyPoints").getAsInt();
+        missedFavors = o.get("missedFavors").getAsInt();
+        totalApSpent = o.get("totalApSpent").getAsInt();
+        talentCancelRisk = o.get("talentCancelRisk").getAsBoolean();
+        String placeId = o.get("place").getAsString();
+        currentPlace = world.getAllPlaces().stream().filter(p -> p.getId().equals(placeId)).findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("Unknown place in save: " + placeId));
+    }
+}

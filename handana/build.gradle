@@ -1,0 +1,23 @@
+// Root build: settings shared by every module.
+allprojects {
+    group = 'com.handana'
+    version = '0.1.0'
+    repositories {
+        mavenCentral()
+        google()
+    }
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    java {
+        // Java 17 features are used (records, switch expressions, pattern matching for instanceof).
+        // Desktop is fine. Android/HTML targets would need desugaring/another backend (see README).
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.compilerArgs << '-Xlint:all'
+    }
+}
