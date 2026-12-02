@@ -1,6 +1,7 @@
 package com.handana.scoring.core;
 
 import com.handana.annotations.Author;
+
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -24,20 +25,40 @@ public final class ScoreResult {
         this.lechonOnly = b.lechonOnly;
     }
 
-    public Map<String, Double> getBreakdown() { return breakdown; }
-    public double getTotalScore() { return totalScore; }
+    public Map<String, Double> getBreakdown() {
+        return breakdown;
+    }
+
+    public double getTotalScore() {
+        return totalScore;
+    }
+
     /** Empty until the EndingSelector has chosen one. */
-    public String getEndingId() { return endingId; }
-    public int getAllergicGuestsAffected() { return allergicGuestsAffected; }
-    public int getTotalApSpent() { return totalApSpent; }
-    public boolean isLechonOnly() { return lechonOnly; }
+    public String getEndingId() {
+        return endingId;
+    }
+
+    public int getAllergicGuestsAffected() {
+        return allergicGuestsAffected;
+    }
+
+    public int getTotalApSpent() {
+        return totalApSpent;
+    }
+
+    public boolean isLechonOnly() {
+        return lechonOnly;
+    }
 
     /** A builder pre-filled with this result, for adding the ending without mutating anything. */
     public Builder toBuilder() {
         Builder b = new Builder();
         breakdown.forEach(b::addEntry);
-        return b.totalScore(totalScore).endingId(endingId).allergicGuestsAffected(allergicGuestsAffected)
-            .totalApSpent(totalApSpent).lechonOnly(lechonOnly);
+        return b.totalScore(totalScore)
+                .endingId(endingId)
+                .allergicGuestsAffected(allergicGuestsAffected)
+                .totalApSpent(totalApSpent)
+                .lechonOnly(lechonOnly);
     }
 
     public static class Builder {
@@ -48,12 +69,39 @@ public final class ScoreResult {
         private int totalApSpent;
         private boolean lechonOnly;
 
-        public Builder addEntry(String label, double points) { breakdown.put(label, points); return this; }
-        public Builder totalScore(double v) { this.totalScore = v; return this; }
-        public Builder endingId(String v) { this.endingId = v; return this; }
-        public Builder allergicGuestsAffected(int v) { this.allergicGuestsAffected = v; return this; }
-        public Builder totalApSpent(int v) { this.totalApSpent = v; return this; }
-        public Builder lechonOnly(boolean v) { this.lechonOnly = v; return this; }
-        public ScoreResult build() { return new ScoreResult(this); }
+        public Builder addEntry(String label, double points) {
+            breakdown.put(label, points);
+            return this;
+        }
+
+        public Builder totalScore(double v) {
+            this.totalScore = v;
+            return this;
+        }
+
+        public Builder endingId(String v) {
+            this.endingId = v;
+            return this;
+        }
+
+        public Builder allergicGuestsAffected(int v) {
+            this.allergicGuestsAffected = v;
+            return this;
+        }
+
+        public Builder totalApSpent(int v) {
+            this.totalApSpent = v;
+            return this;
+        }
+
+        public Builder lechonOnly(boolean v) {
+            this.lechonOnly = v;
+            return this;
+        }
+
+        /** Creates the final, unchangeable result. */
+        public ScoreResult build() {
+            return new ScoreResult(this);
+        }
     }
 }

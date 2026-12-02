@@ -13,24 +13,36 @@ import com.handana.scoring.penalties.DislikePenalty;
 import com.handana.scoring.penalties.MissedFavorPenalty;
 import com.handana.scoring.penalties.SeatPenalty;
 import com.handana.scoring.penalties.UnfedPenalty;
+
 import java.util.List;
 
 /**
- * Adds up every component and penalty (Composite). The archetype's score multiplier applies to every
- * component except Likes, before penalties. The total is clamped to 0-100 and rounded to a whole number,
- * so the number the player sees is the number the ending ranges use.
+ * Adds up every component and penalty (Composite). The archetype's score multiplier applies to
+ * every component except Likes, before penalties. The total is clamped to 0-100 and rounded to a
+ * whole number, so the number the player sees is the number the ending ranges use.
  */
 @Author(name = "TBD", date = "2026-12-01")
 @Author(name = "TBD 2", date = "2026-12-01")
 public class ScoreCalculator {
-    private final List<Evaluatable> components = List.of(
-        new ProcessionScore(), new FoodScore(), new SeatingDecoScore(),
-        new EntertainmentScore(), new LikesScore(), new StoryScore());
+    private final List<Evaluatable> components =
+            List.of(
+                    new ProcessionScore(),
+                    new FoodScore(),
+                    new SeatingDecoScore(),
+                    new EntertainmentScore(),
+                    new LikesScore(),
+                    new StoryScore());
 
-    private final List<Evaluatable> penalties = List.of(
-        new ChurchPenalty(), new AllergyPenalty(), new DislikePenalty(),
-        new SeatPenalty(), new UnfedPenalty(), new MissedFavorPenalty());
+    private final List<Evaluatable> penalties =
+            List.of(
+                    new ChurchPenalty(),
+                    new AllergyPenalty(),
+                    new DislikePenalty(),
+                    new SeatPenalty(),
+                    new UnfedPenalty(),
+                    new MissedFavorPenalty());
 
+    /** Adds every component and penalty, applies the archetype bonus, clamps to 0-100. */
     public ScoreResult calculate(EvaluationInput input) {
         ScoreResult.Builder builder = new ScoreResult.Builder();
         double multiplier = input.archetype().getScoreMultiplier();
@@ -48,14 +60,15 @@ public class ScoreCalculator {
             sum += pts;
         }
 
-        boolean lechonOnly = !input.plan().getTrays().isEmpty()
-            && input.plan().getTrays().stream().allMatch(t -> t.getDish().isCrowdFavorite());
+        boolean lechonOnly =
+                !input.plan().getTrays().isEmpty()
+                        && input.plan().getTrays().stream()
+                                .allMatch(t -> t.getDish().isCrowdFavorite());
 
-        return builder
-            .totalScore(Math.round(Math.max(0.0, Math.min(100.0, sum))))
-            .allergicGuestsAffected((int) input.allergicGuests())
-            .totalApSpent(input.totalApSpent())
-            .lechonOnly(lechonOnly)
-            .build();
+        return builder.totalScore(Math.round(Math.max(0.0, Math.min(100.0, sum))))
+                .allergicGuestsAffected((int) input.allergicGuests())
+                .totalApSpent(input.totalApSpent())
+                .lechonOnly(lechonOnly)
+                .build();
     }
 }

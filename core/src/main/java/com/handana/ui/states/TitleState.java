@@ -13,17 +13,25 @@ import com.handana.ui.graphics.SceneRenderer;
 public class TitleState extends GameState {
     private float time;
 
-    public TitleState(HandanaGame g, GameEngine e, SceneRenderer r) { super(g, e, r); }
+    public TitleState(HandanaGame g, GameEngine e, SceneRenderer r) {
+        super(g, e, r);
+    }
 
     @Override
     public void handleInput() {
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) { Gdx.app.exit(); return; }
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            Gdx.app.exit();
+            return;
+        }
         if (Gdx.input.isKeyJustPressed(Input.Keys.ANY_KEY) || confirmPressed()) {
             game.setState(new MenuState(game, engine, renderer));
         }
     }
 
-    @Override public void update(float delta) { time += delta; }
+    @Override
+    public void update(float delta) {
+        time += delta;
+    }
 
     @Override
     public void render() {

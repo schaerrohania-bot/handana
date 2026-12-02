@@ -1,14 +1,15 @@
 package com.handana.engine.time;
 
-import com.handana.annotations.Author;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.handana.annotations.Author;
 import com.handana.engine.contracts.Savable;
 import com.handana.model.plan.FiestaPlan;
 import com.handana.model.plan.QualityStar;
 import com.handana.model.plan.Tray;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -21,18 +22,35 @@ public class DeliveryQueue implements Savable {
     private final FiestaPlan.Catalog catalog;
     private final List<Tray> pending = new ArrayList<>();
 
-    public DeliveryQueue() { this(null); }
-    public DeliveryQueue(FiestaPlan.Catalog catalog) { this.catalog = catalog; }
+    public DeliveryQueue() {
+        this(null);
+    }
 
-    public void enqueue(Tray tray) { pending.add(tray); }
-    public int pendingCount() { return pending.size(); }
+    public DeliveryQueue(FiestaPlan.Catalog catalog) {
+        this.catalog = catalog;
+    }
 
-    /** Moves every order that is due on {@code currentDay} into the plan and returns what arrived. */
+    /** Adds an outsourced order that has not arrived yet. */
+    public void enqueue(Tray tray) {
+        pending.add(tray);
+    }
+
+    /** How many orders are still on the way. */
+    public int pendingCount() {
+        return pending.size();
+    }
+
+    /**
+     * Moves every order that is due on {@code currentDay} into the plan and returns what arrived.
+     */
     public List<Tray> collectDue(int currentDay, FiestaPlan plan) {
         // Local class (design doc 5.8): only needed inside this one method.
         class Arrival {
             final Tray tray;
-            Arrival(Tray tray) { this.tray = tray; }
+
+            Arrival(Tray tray) {
+                this.tray = tray;
+            }
         }
         List<Arrival> arrivals = new ArrayList<>();
         Iterator<Tray> it = pending.iterator();
@@ -71,11 +89,16 @@ public class DeliveryQueue implements Savable {
         JsonObject o = GSON.fromJson(json, JsonObject.class);
         pending.clear();
         for (JsonElement e : o.getAsJsonArray("pending")) {
-            if (catalog == null) throw new IllegalStateException("A catalog is needed to restore orders");
+            if (catalog == null)
+                throw new IllegalStateException("A catalog is needed to restore orders");
             JsonObject j = e.getAsJsonObject();
             var dish = catalog.dish(j.get("dish").getAsString());
             if (dish == null) throw new IllegalArgumentException("Unknown dish in save: " + j);
-            pending.add(new Tray(dish, QualityStar.valueOf(j.get("star").getAsString()), j.get("day").getAsInt()));
+            pending.add(
+                    new Tray(
+                            dish,
+                            QualityStar.valueOf(j.get("star").getAsString()),
+                            j.get("day").getAsInt()));
         }
     }
 }

@@ -2,6 +2,7 @@ package com.handana.ui.hud;
 
 import com.handana.annotations.Author;
 import com.handana.engine.contracts.GameObserver;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -16,6 +17,11 @@ public class DaySummaryLog implements GameObserver {
         if (event != null) entries.add(event.toString());
     }
 
-    public List<String> getEntries() { return Collections.unmodifiableList(entries); }
-    public void clear() { entries.clear(); }
+    public List<String> getEntries() {
+        return Collections.unmodifiableList(entries);
+    }
+
+    public void clear() {
+        entries.clear();
+    }
 }

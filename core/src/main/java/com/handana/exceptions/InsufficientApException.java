@@ -1,6 +1,8 @@
 package com.handana.exceptions;
 
 import com.handana.annotations.Author;
+
+/** The player tried to spend more AP than they have. Says how much is missing. */
 @Author(name = "TBD", date = "2026-12-01")
 public class InsufficientApException extends GameException {
     private static final long serialVersionUID = 1L;
@@ -12,5 +14,7 @@ public class InsufficientApException extends GameException {
         this.missingAp = missingAp;
     }
 
-    public int getMissingAp() { return missingAp; }
+    public int getMissingAp() {
+        return missingAp;
+    }
 }

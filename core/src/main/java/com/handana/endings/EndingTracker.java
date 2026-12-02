@@ -2,6 +2,7 @@ package com.handana.endings;
 
 import com.handana.annotations.Author;
 import com.handana.engine.contracts.GameObserver;
+
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -19,5 +20,7 @@ public class EndingTracker implements GameObserver {
         }
     }
 
-    public Set<String> getUnlockedEndings() { return Collections.unmodifiableSet(unlocked); }
+    public Set<String> getUnlockedEndings() {
+        return Collections.unmodifiableSet(unlocked);
+    }
 }

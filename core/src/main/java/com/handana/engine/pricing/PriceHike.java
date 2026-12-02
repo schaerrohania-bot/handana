@@ -8,8 +8,12 @@ import com.handana.engine.contracts.PriceModifier;
 public class PriceHike implements PriceModifier {
     private final double multiplier;
 
-    public PriceHike(double multiplier) { this.multiplier = multiplier; }
+    public PriceHike(double multiplier) {
+        this.multiplier = multiplier;
+    }
 
     @Override
-    public double modify(double cost) { return cost * multiplier; }
+    public double modify(double cost) {
+        return cost * multiplier;
+    }
 }

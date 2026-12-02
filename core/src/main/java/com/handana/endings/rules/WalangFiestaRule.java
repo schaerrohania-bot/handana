@@ -7,5 +7,7 @@ import com.handana.scoring.core.ScoreResult;
 @Author(name = "TBD", date = "2026-12-01")
 public class WalangFiestaRule implements EndingRule {
     @Override
-    public boolean matches(ScoreResult result) { return result.getTotalApSpent() == 0; }
+    public boolean matches(ScoreResult result) {
+        return result.getTotalApSpent() == 0;
+    }
 }

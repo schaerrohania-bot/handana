@@ -8,9 +8,11 @@ import com.handana.archetypes.Idgaf;
 import com.handana.archetypes.PeoplePleaser;
 import com.handana.archetypes.Perfectionist;
 import com.handana.archetypes.Procrastinator;
+
 import java.util.List;
 import java.util.Locale;
 
+/** Creates archetypes from their name or key. */
 @Author(name = "TBD", date = "2026-12-01")
 public class ArchetypeFactory {
 
@@ -30,7 +32,12 @@ public class ArchetypeFactory {
 
     /** All archetypes in the order the select screen shows them (design doc 1.6). */
     public List<Archetype> createAll() {
-        return List.of(new BaseGuy(), new Procrastinator(), new Perfectionist(),
-            new Efficient(), new PeoplePleaser(), new Idgaf());
+        return List.of(
+                new BaseGuy(),
+                new Procrastinator(),
+                new Perfectionist(),
+                new Efficient(),
+                new PeoplePleaser(),
+                new Idgaf());
     }
 }

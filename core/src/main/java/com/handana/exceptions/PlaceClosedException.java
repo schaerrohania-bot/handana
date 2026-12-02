@@ -3,6 +3,7 @@ package com.handana.exceptions;
 import com.handana.annotations.Author;
 import com.handana.engine.time.Phase;
 
+/** The place is closed right now. Says which place and when it opens. */
 @Author(name = "TBD", date = "2026-12-01")
 public class PlaceClosedException extends GameException {
     private static final long serialVersionUID = 1L;
@@ -16,6 +17,11 @@ public class PlaceClosedException extends GameException {
         this.openingPhase = openingPhase;
     }
 
-    public String getPlaceName() { return placeName; }
-    public Phase getOpeningPhase() { return openingPhase; }
+    public String getPlaceName() {
+        return placeName;
+    }
+
+    public Phase getOpeningPhase() {
+        return openingPhase;
+    }
 }

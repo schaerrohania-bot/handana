@@ -4,6 +4,7 @@ import com.handana.annotations.Author;
 import com.handana.model.npcs.NPC;
 import com.handana.model.plan.FiestaPlan;
 import com.handana.model.plan.Tray;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -12,15 +13,19 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Works out every guest's reaction once, so likes, dislikes and allergies are counted by the same rules
- * (design doc 1.8). Food: one tray counts as a favorite (or a dislike) for up to 5 guests, Lechon for 10 and
- * for every guest. Everything else counts once per guest.
- * Seat/fed flags are by order of arrival and only drive dialogue; the penalties use the full headcount.
+ * Works out every guest's reaction once, so likes, dislikes and allergies are counted by the same
+ * rules (design doc 1.8). Food: one tray counts as a favorite (or a dislike) for up to 5 guests,
+ * Lechon for 10 and for every guest. Everything else counts once per guest. Seat/fed flags are by
+ * order of arrival and only drive dialogue; the penalties use the full headcount.
  */
 @Author(name = "TBD", date = "2026-12-01")
 public final class GuestReactions {
     private GuestReactions() {}
 
+    /**
+     * Works out what each guest likes, dislikes, is allergic to, and whether they got a seat and
+     * food.
+     */
     public static List<GuestReaction> analyze(FiestaPlan plan, List<NPC> guests) {
         Map<String, Integer> likePool = new HashMap<>();
         Map<String, Integer> dislikePool = new HashMap<>();
@@ -63,8 +68,11 @@ public final class GuestReactions {
                     dislikes++;
                 }
             }
-            boolean allergic = guest.getPreferences().getAllergies().stream().anyMatch(allergens::contains);
-            out.add(new GuestReaction(guest, favorites, dislikes, allergic, index < seats, index < portions));
+            boolean allergic =
+                    guest.getPreferences().getAllergies().stream().anyMatch(allergens::contains);
+            out.add(
+                    new GuestReaction(
+                            guest, favorites, dislikes, allergic, index < seats, index < portions));
             index++;
         }
         return out;

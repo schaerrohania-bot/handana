@@ -6,6 +6,7 @@ import com.handana.TestData;
 import com.handana.endings.EndingId;
 import com.handana.endings.EndingSelector;
 import com.handana.scoring.core.ScoreResult;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -14,8 +15,12 @@ class EndingsTest {
     private final EndingSelector selector = EndingSelector.standard();
 
     private static ScoreResult score(double total, int allergic, int ap, boolean lechon) {
-        return new ScoreResult.Builder().totalScore(total).allergicGuestsAffected(allergic)
-            .totalApSpent(ap).lechonOnly(lechon).build();
+        return new ScoreResult.Builder()
+                .totalScore(total)
+                .allergicGuestsAffected(allergic)
+                .totalApSpent(ap)
+                .lechonOnly(lechon)
+                .build();
     }
 
     @ParameterizedTest

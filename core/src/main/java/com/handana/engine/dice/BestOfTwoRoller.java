@@ -3,6 +3,7 @@ package com.handana.engine.dice;
 import com.handana.annotations.Author;
 import com.handana.engine.contracts.Roller;
 
+/** IDGAF dice: rolls twice and keeps the higher result. */
 @Author(name = "TBD", date = "2026-12-01")
 public class BestOfTwoRoller implements Roller {
     private final Roller base;

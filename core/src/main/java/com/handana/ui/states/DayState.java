@@ -21,10 +21,11 @@ import com.handana.ui.hud.DaySummaryLog;
 import com.handana.ui.hud.HudPanel;
 
 /**
- * Where the player spends the day. Arrow keys flip through neighbouring place panels (just looking);
- * Enter on the panel goes there. S sleeps, C contacts the church when standing in it.
- * TODO(action-menu): per-place menus (buy, order, invite, talk) are not drawn yet. The actions and rules exist;
- * this state only needs buttons that call engine.executeAction(...) and show the result.
+ * Where the player spends the day. Arrow keys flip through neighbouring place panels (just
+ * looking); Enter on the panel goes there. S sleeps, C contacts the church when standing in it.
+ * TODO(action-menu): per-place menus (buy, order, invite, talk) are not drawn yet. The actions and
+ * rules exist; this state only needs buttons that call engine.executeAction(...) and show the
+ * result.
  */
 @Author(name = "TBD", date = "2026-12-01")
 public class DayState extends GameState {
@@ -39,14 +40,20 @@ public class DayState extends GameState {
         e.getContext().addObserver(hud);
         e.getContext().addObserver(log);
         // Anonymous class (design doc 5.8): a one-off observer for the day summary popup.
-        e.getContext().addObserver(new GameObserver() {
-            @Override
-            public void onChange(Object event) { summaryPopupText = String.valueOf(event); }
-        });
+        e.getContext()
+                .addObserver(
+                        new GameObserver() {
+                            @Override
+                            public void onChange(Object event) {
+                                summaryPopupText = String.valueOf(event);
+                            }
+                        });
         previewed = e.getContext().getCurrentPlace();
     }
 
-    public String getSummaryPopupText() { return summaryPopupText; }
+    public String getSummaryPopupText() {
+        return summaryPopupText;
+    }
 
     @Override
     public void handleInput() {
@@ -54,7 +61,8 @@ public class DayState extends GameState {
         step(Input.Keys.DOWN, Direction.DOWN);
         step(Input.Keys.LEFT, Direction.LEFT);
         step(Input.Keys.RIGHT, Direction.RIGHT);
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) || Gdx.input.justTouched()) run(new MoveAction(previewed));
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) || Gdx.input.justTouched())
+            run(new MoveAction(previewed));
         if (Gdx.input.isKeyJustPressed(Input.Keys.C)) run(new ContactChurchAction());
         if (Gdx.input.isKeyJustPressed(Input.Keys.S)) run(new SleepAction());
     }
@@ -74,9 +82,15 @@ public class DayState extends GameState {
         } catch (InsufficientApException e) {
             message = "Not enough AP. Missing: " + e.getMissingAp();
         } catch (PlaceClosedException e) {
-            message = e.getPlaceName() + " is closed. Opens in the " + e.getOpeningPhase().name().toLowerCase();
+            message =
+                    e.getPlaceName()
+                            + " is closed. Opens in the "
+                            + e.getOpeningPhase().name().toLowerCase();
         } catch (NpcUnavailableException e) {
-            message = e.getNpcName() + " is away. Back in the " + e.getAvailablePhase().name().toLowerCase();
+            message =
+                    e.getNpcName()
+                            + " is away. Back in the "
+                            + e.getAvailablePhase().name().toLowerCase();
         } catch (GameException e) {
             message = e.getMessage();
         }
@@ -104,11 +118,24 @@ public class DayState extends GameState {
         begin();
         renderer.drawPlace(ArtCatalog.place(previewed), phase, rainy);
         renderer.drawBox(0, SceneRenderer.HEIGHT - 44, SceneRenderer.WIDTH, 44, 0f, 0f, 0f, 0.6f);
-        renderer.drawText("Day " + ctx.getPlayer().getCurrentDay() + "/" + ctx.getPlayer().getArchetype().getTotalDays()
-            + "   AP " + ctx.getPlayer().getAp() + "   " + phase + "   At: " + ctx.getCurrentPlace().getName(),
-            10, SceneRenderer.HEIGHT - 12);
-        renderer.drawText("Viewing: " + previewed.getName() + "   (Enter: go, S: sleep, C: church)",
-            10, SceneRenderer.HEIGHT - 30);
+        renderer.drawText(
+                ctx.getPlayer().getName()
+                        + ":  Day "
+                        + ctx.getPlayer().getCurrentDay()
+                        + "/"
+                        + ctx.getPlayer().getArchetype().getTotalDays()
+                        + "   AP "
+                        + ctx.getPlayer().getAp()
+                        + "   "
+                        + phase
+                        + "   At: "
+                        + ctx.getCurrentPlace().getName(),
+                10,
+                SceneRenderer.HEIGHT - 12);
+        renderer.drawText(
+                "Viewing: " + previewed.getName() + "   (Enter: go, S: sleep, C: church)",
+                10,
+                SceneRenderer.HEIGHT - 30);
         renderer.drawText(message.isEmpty() ? hud.getLatestStatus() : message, 10, 24);
         renderer.drawText("To do: " + ctx.getToDoList().remainingRequired(), 10, 44);
         end();

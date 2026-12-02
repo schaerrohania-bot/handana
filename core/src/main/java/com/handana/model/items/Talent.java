@@ -1,6 +1,7 @@
 package com.handana.model.items;
 
 import com.handana.annotations.Author;
+
 /** A bookable act type: "Local Artist" or "Celebrity". Fee and backup fee come from items.json. */
 @Author(name = "TBD", date = "2026-12-01")
 public class Talent extends Item {
@@ -13,6 +14,11 @@ public class Talent extends Item {
         this.backupCost = backupCost;
     }
 
-    public boolean isCelebrity() { return celebrity; }
-    public int getBackupCost() { return backupCost; }
+    public boolean isCelebrity() {
+        return celebrity;
+    }
+
+    public int getBackupCost() {
+        return backupCost;
+    }
 }

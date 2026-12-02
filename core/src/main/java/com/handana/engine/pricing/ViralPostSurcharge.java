@@ -8,8 +8,12 @@ import com.handana.engine.contracts.PriceModifier;
 public class ViralPostSurcharge implements PriceModifier {
     private final double multiplier;
 
-    public ViralPostSurcharge(double multiplier) { this.multiplier = multiplier; }
+    public ViralPostSurcharge(double multiplier) {
+        this.multiplier = multiplier;
+    }
 
     @Override
-    public double modify(double cost) { return cost * multiplier; }
+    public double modify(double cost) {
+        return cost * multiplier;
+    }
 }

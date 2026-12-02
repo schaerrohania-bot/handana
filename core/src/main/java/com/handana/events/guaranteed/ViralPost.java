@@ -5,7 +5,10 @@ import com.handana.engine.core.GameContext;
 import com.handana.engine.pricing.ViralPostSurcharge;
 import com.handana.events.base.GuaranteedEvent;
 
-/** +15 unnamed visitors, every shop raises prices 30%, and booked talent may cancel before the fiesta. */
+/**
+ * +15 unnamed visitors, every shop raises prices 30%, and booked talent may cancel before the
+ * fiesta.
+ */
 @Author(name = "TBD", date = "2026-12-01")
 public class ViralPost extends GuaranteedEvent {
     private final int extraVisitors;
@@ -24,5 +27,8 @@ public class ViralPost extends GuaranteedEvent {
         context.setTalentCancelRisk(true);
     }
 
-    @Override public boolean isGood() { return false; }
+    @Override
+    public boolean isGood() {
+        return false;
+    }
 }

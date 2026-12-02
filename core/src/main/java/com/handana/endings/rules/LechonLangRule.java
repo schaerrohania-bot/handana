@@ -7,5 +7,7 @@ import com.handana.scoring.core.ScoreResult;
 @Author(name = "TBD", date = "2026-12-01")
 public class LechonLangRule implements EndingRule {
     @Override
-    public boolean matches(ScoreResult result) { return result.isLechonOnly(); }
+    public boolean matches(ScoreResult result) {
+        return result.isLechonOnly();
+    }
 }

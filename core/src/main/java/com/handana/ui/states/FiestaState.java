@@ -7,14 +7,21 @@ import com.handana.ui.app.HandanaGame;
 import com.handana.ui.graphics.SceneRenderer;
 
 /**
- * Fiesta day (design doc 3.4). The score is worked out once on entry; this state then steps through the scenes.
- * TODO(fiesta-scenes): draw each scene with its reaction dialogue (see GuestReactions for per-guest data).
+ * Fiesta day (design doc 3.4). The score is worked out once on entry; this state then steps through
+ * the scenes. TODO(fiesta-scenes): draw each scene with its reaction dialogue (see GuestReactions
+ * for per-guest data).
  */
 @Author(name = "TBD", date = "2026-12-01")
 public class FiestaState extends GameState {
     private static final String[] SCENES = {
-        "Church bells at dawn, banderitas flapping", "Procession", "Plaza reveal",
-        "Food reveal, tray by tray", "Guests arrive by group", "Stage", "Closing"};
+        "Church bells at dawn, banderitas flapping",
+        "Procession",
+        "Plaza reveal",
+        "Food reveal, tray by tray",
+        "Guests arrive by group",
+        "Stage",
+        "Closing"
+    };
 
     private final ScoreResult result;
     private int scene;
@@ -31,7 +38,8 @@ public class FiestaState extends GameState {
         if (scene >= SCENES.length) game.setState(new EndingState(game, engine, renderer, result));
     }
 
-    @Override public void update(float delta) {}
+    @Override
+    public void update(float delta) {}
 
     @Override
     public void render() {

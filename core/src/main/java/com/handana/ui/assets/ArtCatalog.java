@@ -6,6 +6,7 @@ import com.handana.endings.EndingId;
 import com.handana.model.items.Item;
 import com.handana.model.npcs.NPC;
 import com.handana.model.places.Place;
+
 import java.util.Locale;
 
 /**
@@ -22,11 +23,28 @@ public final class ArtCatalog {
     private ArtCatalog() {}
 
     /** One background per place (the three tints are drawn on top in code). */
-    public static String place(Place place) { return "art/places/" + place.getId() + ".png"; }
-    public static String npcPortrait(NPC npc) { return "art/npcs/" + npc.getId() + ".png"; }
-    public static String item(Item item) { return "art/items/" + item.getId() + ".png"; }
-    public static String archetype(Archetype a) { return "art/archetypes/" + a.getKey().toLowerCase(Locale.ROOT) + ".png"; }
+    public static String place(Place place) {
+        return "art/places/" + place.getId() + ".png";
+    }
+
+    public static String npcPortrait(NPC npc) {
+        return "art/npcs/" + npc.getId() + ".png";
+    }
+
+    public static String item(Item item) {
+        return "art/items/" + item.getId() + ".png";
+    }
+
+    public static String archetype(Archetype a) {
+        return "art/archetypes/" + a.getKey().toLowerCase(Locale.ROOT) + ".png";
+    }
+
     /** Story panels are numbered in the order they are shown, starting at 1. */
-    public static String storyPanel(int number) { return "art/story/panel_" + number + ".png"; }
-    public static String ending(EndingId id) { return "art/endings/" + id.name().toLowerCase(Locale.ROOT) + ".png"; }
+    public static String storyPanel(int number) {
+        return "art/story/panel_" + number + ".png";
+    }
+
+    public static String ending(EndingId id) {
+        return "art/endings/" + id.name().toLowerCase(Locale.ROOT) + ".png";
+    }
 }

@@ -1,9 +1,9 @@
 package com.handana.data;
 
-import com.handana.annotations.Author;
 import static com.handana.data.Records.num;
 import static com.handana.data.Records.str;
 
+import com.handana.annotations.Author;
 import com.handana.data.content.DialogueBank;
 import com.handana.data.content.EndingInfo;
 import com.handana.data.factories.EventFactory;
@@ -11,6 +11,7 @@ import com.handana.data.factories.ItemFactory;
 import com.handana.data.factories.NPCFactory;
 import com.handana.data.source.GsonDataSourceAdapter;
 import com.handana.data.source.ResourceOpener;
+
 import java.io.IOException;
 import java.io.Reader;
 import java.io.UncheckedIOException;
@@ -29,6 +30,7 @@ public final class GameDataLoader {
 
     private GameDataLoader() {}
 
+    /** Reads all five data files and builds the game content. */
     public static GameData load(ResourceOpener opener) {
         GsonDataSourceAdapter source = new GsonDataSourceAdapter();
         read(source, "items", ITEMS, opener);
@@ -43,28 +45,45 @@ public final class GameDataLoader {
 
         List<EndingInfo> endings = new ArrayList<>();
         for (Map<String, Object> r : source.getRecords("normalRanges")) {
-            endings.add(new EndingInfo(str(r, "id", ""), num(r, "min", 0), num(r, "max", 100),
-                str(r, "title", ""), str(r, "summary", "")));
+            endings.add(
+                    new EndingInfo(
+                            str(r, "id", ""),
+                            num(r, "min", 0),
+                            num(r, "max", 100),
+                            str(r, "title", ""),
+                            str(r, "summary", "")));
         }
 
-        return new GameData(items.createDishes(), items.createDecorations(), items.createTalents(),
-            npcs.createLocals(), npcs.createNonLocals(), npcs.createVendors(), npcs.createPriest(),
-            npcs.createCelebrities(), npcs.createLocalArtists(), events.createGuaranteed(), events.createDaily(),
-            events.dailyChancePercent(), dialogue(source), endings);
+        return new GameData(
+                items.createDishes(),
+                items.createDecorations(),
+                items.createTalents(),
+                npcs.createLocals(),
+                npcs.createNonLocals(),
+                npcs.createVendors(),
+                npcs.createPriest(),
+                npcs.createCelebrities(),
+                npcs.createLocalArtists(),
+                events.createGuaranteed(),
+                events.createDaily(),
+                events.dailyChancePercent(),
+                dialogue(source),
+                endings);
     }
 
     @SuppressWarnings("unchecked")
     private static DialogueBank dialogue(GsonDataSourceAdapter source) {
         Map<String, Object> d = source.getObject("dialogue");
         return new DialogueBank(
-            (List<String>) d.getOrDefault("openingShared", List.of()),
-            (Map<String, String>) d.getOrDefault("archetypeOpening", Map.of()),
-            (List<String>) d.getOrDefault("arrival", List.of()),
-            (Map<String, List<String>>) d.getOrDefault("askTemplates", Map.of()),
-            (Map<String, Map<String, Object>>) d.getOrDefault("archetypeInfo", Map.of()));
+                (List<String>) d.getOrDefault("openingShared", List.of()),
+                (Map<String, String>) d.getOrDefault("archetypeOpening", Map.of()),
+                (List<String>) d.getOrDefault("arrival", List.of()),
+                (Map<String, List<String>>) d.getOrDefault("askTemplates", Map.of()),
+                (Map<String, Map<String, Object>>) d.getOrDefault("archetypeInfo", Map.of()));
     }
 
-    private static void read(GsonDataSourceAdapter source, String name, String path, ResourceOpener opener) {
+    private static void read(
+            GsonDataSourceAdapter source, String name, String path, ResourceOpener opener) {
         try (Reader reader = opener.open(path)) {
             source.load(name, reader);
         } catch (IOException e) {

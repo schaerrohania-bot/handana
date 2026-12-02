@@ -1,6 +1,7 @@
 package com.handana.data.source;
 
 import com.handana.annotations.Author;
+
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
@@ -12,7 +13,9 @@ import java.nio.file.Path;
 public class FileResourceOpener implements ResourceOpener {
     private final Path root;
 
-    public FileResourceOpener(Path root) { this.root = root; }
+    public FileResourceOpener(Path root) {
+        this.root = root;
+    }
 
     @Override
     public Reader open(String path) throws IOException {

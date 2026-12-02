@@ -9,11 +9,21 @@ import com.handana.model.items.Talent;
 public class InviteTalentAction extends CommandAction {
     private final Talent talent;
 
-    public InviteTalentAction(Talent talent) { this.talent = talent; }
+    public InviteTalentAction(Talent talent) {
+        this.talent = talent;
+    }
 
-    @Override public boolean canDo(GameContext context) { return talent != null && !context.getPlan().hasTalent(talent); }
-    @Override public int apCost(GameContext context) { return context.getPriceCalculator().calculate(talent.getBaseCost()); }
+    @Override
+    public boolean canDo(GameContext context) {
+        return talent != null && !context.getPlan().hasTalent(talent);
+    }
 
+    @Override
+    public int apCost(GameContext context) {
+        return context.getPriceCalculator().calculate(talent.getBaseCost());
+    }
+
+    /** Books the act for the fiesta. */
     @Override
     public String execute(GameContext context) {
         context.getPlan().addTalent(talent);

@@ -19,25 +19,42 @@ public class SceneRenderer {
 
     private final SpriteBatch batch = new SpriteBatch();
     private final GameAssets assets;
-    private float alpha = 1.0f;   // whole-scene fade, used by TintLayer through SceneRenderer.this.alpha
+    private float alpha =
+            1.0f; // whole-scene fade, used by TintLayer through SceneRenderer.this.alpha
 
-    public SceneRenderer(GameAssets assets) { this.assets = assets; }
+    public SceneRenderer(GameAssets assets) {
+        this.assets = assets;
+    }
 
     /** One background with three colour overlays: warm morning, bright noon, dark blue night. */
     public class TintLayer {
-        private float alpha;   // shadows SceneRenderer.alpha on purpose (design doc 5.8)
+        private float alpha; // shadows SceneRenderer.alpha on purpose (design doc 5.8)
         private final Color color;
 
         public TintLayer(Phase phase) {
             switch (phase) {
-                case MORNING -> { color = new Color(1.0f, 0.78f, 0.45f, 1f); alpha = 0.22f; }
-                case NOON -> { color = new Color(1.0f, 1.0f, 0.9f, 1f); alpha = 0.06f; }
-                default -> { color = new Color(0.05f, 0.10f, 0.35f, 1f); alpha = 0.55f; }
+                case MORNING -> {
+                    color = new Color(1.0f, 0.78f, 0.45f, 1f);
+                    alpha = 0.22f;
+                }
+                case NOON -> {
+                    color = new Color(1.0f, 1.0f, 0.9f, 1f);
+                    alpha = 0.06f;
+                }
+                default -> {
+                    color = new Color(0.05f, 0.10f, 0.35f, 1f);
+                    alpha = 0.55f;
+                }
             }
         }
 
-        public float getLayerAlpha() { return alpha; }
-        public float getRendererAlpha() { return SceneRenderer.this.alpha; }
+        public float getLayerAlpha() {
+            return alpha;
+        }
+
+        public float getRendererAlpha() {
+            return SceneRenderer.this.alpha;
+        }
 
         public void draw() {
             batch.setColor(color.r, color.g, color.b, alpha * SceneRenderer.this.alpha);
@@ -51,7 +68,9 @@ public class SceneRenderer {
         batch.begin();
     }
 
-    public void end() { batch.end(); }
+    public void end() {
+        batch.end();
+    }
 
     public void drawFullscreen(String artPath) {
         batch.setColor(1, 1, 1, alpha);
@@ -59,7 +78,10 @@ public class SceneRenderer {
         batch.setColor(Color.WHITE);
     }
 
-    /** A place background with the tint for the current phase, plus a grey-blue rain veil when it is stormy. */
+    /**
+     * A place background with the tint for the current phase, plus a grey-blue rain veil when it is
+     * stormy.
+     */
     public void drawPlace(String artPath, Phase phase, boolean rainy) {
         drawFullscreen(artPath);
         new TintLayer(phase).draw();
@@ -93,8 +115,19 @@ public class SceneRenderer {
         assets.font().draw(batch, text, x, y);
     }
 
-    public void setAlpha(float alpha) { this.alpha = Math.max(0f, Math.min(1f, alpha)); }
-    public SpriteBatch getBatch() { return batch; }
-    public GameAssets getAssets() { return assets; }
-    public void dispose() { batch.dispose(); }
+    public void setAlpha(float alpha) {
+        this.alpha = Math.max(0f, Math.min(1f, alpha));
+    }
+
+    public SpriteBatch getBatch() {
+        return batch;
+    }
+
+    public GameAssets getAssets() {
+        return assets;
+    }
+
+    public void dispose() {
+        batch.dispose();
+    }
 }

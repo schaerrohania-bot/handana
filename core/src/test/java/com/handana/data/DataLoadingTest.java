@@ -9,6 +9,7 @@ import com.handana.model.items.Decoration;
 import com.handana.model.npcs.AgeGroup;
 import com.handana.model.places.Direction;
 import com.handana.model.places.WorldMap;
+
 import org.junit.jupiter.api.Test;
 
 class DataLoadingTest {
@@ -32,7 +33,8 @@ class DataLoadingTest {
     void thirteenDecorationsBecomeSeventeenStoreVariants() {
         // 13 rows, but plastic chairs, candelabras and wax candles are sold by both stores
         assertEquals(16, data.getDecorations().size());
-        assertEquals(13, data.getDecorations().stream().map(Decoration::getName).distinct().count());
+        assertEquals(
+                13, data.getDecorations().stream().map(Decoration::getName).distinct().count());
     }
 
     @Test
@@ -56,7 +58,10 @@ class DataLoadingTest {
 
     @Test
     void dishAllergensAreLoaded() {
-        assertTrue(data.dish("Carbonara").getAllergens().containsAll(java.util.List.of("Wheat", "Milk", "Egg")));
+        assertTrue(
+                data.dish("Carbonara")
+                        .getAllergens()
+                        .containsAll(java.util.List.of("Wheat", "Milk", "Egg")));
     }
 
     @Test
@@ -78,8 +83,10 @@ class DataLoadingTest {
         everyone.addAll(data.getNonLocals());
         everyone.add(data.getPriest());
         for (var npc : everyone) {
-            for (String s : npc.getPreferences().getFavorites()) assertTrue(names.contains(s), npc.getName() + ": " + s);
-            for (String s : npc.getPreferences().getDislikes()) assertTrue(names.contains(s), npc.getName() + ": " + s);
+            for (String s : npc.getPreferences().getFavorites())
+                assertTrue(names.contains(s), npc.getName() + ": " + s);
+            for (String s : npc.getPreferences().getDislikes())
+                assertTrue(names.contains(s), npc.getName() + ": " + s);
         }
     }
 

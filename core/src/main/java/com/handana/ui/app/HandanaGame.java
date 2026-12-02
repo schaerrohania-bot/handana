@@ -42,7 +42,7 @@ public class HandanaGame extends ApplicationAdapter {
     public void render() {
         ScreenUtils.clear(0f, 0f, 0f, 1f);
         viewport.apply();
-        GameState state = currentState;   // a state may replace itself during handleInput
+        GameState state = currentState; // a state may replace itself during handleInput
         state.handleInput();
         state.update(Gdx.graphics.getDeltaTime());
         if (state == currentState) state.render();
@@ -53,7 +53,9 @@ public class HandanaGame extends ApplicationAdapter {
         currentState = next;
     }
 
-    public FitViewport getViewport() { return viewport; }
+    public FitViewport getViewport() {
+        return viewport;
+    }
 
     @Override
     public void dispose() {

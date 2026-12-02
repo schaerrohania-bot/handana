@@ -2,10 +2,12 @@ package com.handana.model.places;
 
 import com.handana.annotations.Author;
 import com.handana.model.npcs.Vendor;
+
 import java.util.List;
 
 /**
  * The town and how its panels connect (design doc, page 1):
+ *
  * <pre>
  *            Church
  *              |
@@ -44,13 +46,33 @@ public class WorldMap {
         return vendors.stream().filter(v -> v.getShop() == shop).findFirst().orElse(null);
     }
 
-    public Home getHome() { return home; }
-    public Plaza getPlaza() { return plaza; }
-    public Church getChurch() { return church; }
-    public GroceryStore getGrocery() { return grocery; }
-    public PublicMarket getPublicMarket() { return market; }
-    public DecoStore1 getDecoStore1() { return deco1; }
-    public DecoStore2 getDecoStore2() { return deco2; }
+    public Home getHome() {
+        return home;
+    }
+
+    public Plaza getPlaza() {
+        return plaza;
+    }
+
+    public Church getChurch() {
+        return church;
+    }
+
+    public GroceryStore getGrocery() {
+        return grocery;
+    }
+
+    public PublicMarket getPublicMarket() {
+        return market;
+    }
+
+    public DecoStore1 getDecoStore1() {
+        return deco1;
+    }
+
+    public DecoStore2 getDecoStore2() {
+        return deco2;
+    }
 
     public List<Place> getAllPlaces() {
         return List.of(home, plaza, church, grocery, market, deco1, deco2);

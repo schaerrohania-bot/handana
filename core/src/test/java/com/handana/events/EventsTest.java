@@ -22,6 +22,7 @@ import com.handana.events.guaranteed.ElectionTakeover;
 import com.handana.events.guaranteed.ViralPost;
 import com.handana.model.items.Decoration;
 import com.handana.model.player.Player;
+
 import org.junit.jupiter.api.Test;
 
 class EventsTest {
@@ -32,15 +33,19 @@ class EventsTest {
         return c;
     }
 
-    private Decoration deco(String name, String store) { return TestData.get().decoration(name, store); }
+    private Decoration deco(String name, String store) {
+        return TestData.get().decoration(name, store);
+    }
 
-    // ---- Bagyo --------------------------------------------------------------------------------------------
+    // ---- Bagyo
+    // --------------------------------------------------------------------------------------------
     @Test
     void bagyoBreakageFollowsDurabilityTiers() {
-        GameContext c = ctx(new BaseGuy(), 12);   // 12: breaks LOW (1-12), not MEDIUM (1-6), never HIGH
-        c.getPlan().addDecoration(deco("Paper Banderitas", "D1"));          // LOW
-        c.getPlan().addDecoration(deco("String and Stage Lights", "D1"));   // MEDIUM
-        c.getPlan().addDecoration(deco("Cloth Banderitas", "D2"));          // HIGH
+        GameContext c =
+                ctx(new BaseGuy(), 12); // 12: breaks LOW (1-12), not MEDIUM (1-6), never HIGH
+        c.getPlan().addDecoration(deco("Paper Banderitas", "D1")); // LOW
+        c.getPlan().addDecoration(deco("String and Stage Lights", "D1")); // MEDIUM
+        c.getPlan().addDecoration(deco("Cloth Banderitas", "D2")); // HIGH
         new Bagyo().run(c);
         assertEquals(2, c.getPlan().getDecorations().size());
         assertFalse(c.getPlan().hasKind("Paper Banderitas"));
@@ -71,20 +76,23 @@ class EventsTest {
         GameContext c = ctx(new BaseGuy(), 20);
         new Bagyo().run(c);
         assertEquals(30, c.getScheduler().startDay(c.getPlayer(), new FixedRoller(3)));
-        assertFalse(c.getWorld().getPublicMarket().isAvailable(com.handana.engine.time.Phase.MORNING));
+        assertFalse(
+                c.getWorld().getPublicMarket().isAvailable(com.handana.engine.time.Phase.MORNING));
         c.getWorld().startNewDay();
-        assertFalse(c.getWorld().getPublicMarket().isAvailable(com.handana.engine.time.Phase.MORNING));
+        assertFalse(
+                c.getWorld().getPublicMarket().isAvailable(com.handana.engine.time.Phase.MORNING));
     }
 
-    // ---- daily ---------------------------------------------------------------------------------------------
+    // ---- daily
+    // ---------------------------------------------------------------------------------------------
     @Test
     void decorationBreaksUsesTheDailyTiers() {
-        GameContext c = ctx(new BaseGuy(), 8);   // 8 breaks LOW (1-10) and MEDIUM (6-10)
+        GameContext c = ctx(new BaseGuy(), 8); // 8 breaks LOW (1-10) and MEDIUM (6-10)
         c.getPlan().addDecoration(deco("Paper Banderitas", "D1"));
         c.getPlan().addDecoration(deco("String and Stage Lights", "D1"));
         new DecorationBreaks().run(c);
         assertTrue(c.getPlan().getDecorations().isEmpty());
-        GameContext c2 = ctx(new BaseGuy(), 3);  // 3 breaks LOW only
+        GameContext c2 = ctx(new BaseGuy(), 3); // 3 breaks LOW only
         c2.getPlan().addDecoration(deco("Paper Banderitas", "D1"));
         c2.getPlan().addDecoration(deco("String and Stage Lights", "D1"));
         new DecorationBreaks().run(c2);
@@ -106,7 +114,7 @@ class EventsTest {
         assertEquals(12, normal.getPriceCalculator().calculate(10));
 
         GameContext idgaf = ctx(new Idgaf(), 1);
-        new PriceHike(1.2).run(idgaf);          // bad event halved: +10%
+        new PriceHike(1.2).run(idgaf); // bad event halved: +10%
         assertEquals(11, idgaf.getPriceCalculator().calculate(10));
 
         GameContext idgafGood = ctx(new Idgaf(), 1);
@@ -126,7 +134,7 @@ class EventsTest {
 
     @Test
     void idgafBadEventsOnlyHappenHalfTheTime() {
-        GameContext lucky = ctx(new Idgaf(), 100);   // roll 100 > 50: the halved effect is skipped
+        GameContext lucky = ctx(new Idgaf(), 100); // roll 100 > 50: the halved effect is skipped
         lucky.getPlan().addTalent(TestData.get().talent("Celebrity"));
         new TalentCancels().run(lucky);
         assertEquals(1, lucky.getPlan().getTalents().size());
@@ -136,7 +144,8 @@ class EventsTest {
         assertTrue(unlucky.getPlan().getTalents().isEmpty());
     }
 
-    // ---- guaranteed ------------------------------------------------------------------------------------------
+    // ---- guaranteed
+    // ------------------------------------------------------------------------------------------
     @Test
     void viralPostAddsVisitorsPricesAndCancelRisk() {
         GameContext c = ctx(new BaseGuy(), 1);
@@ -166,9 +175,13 @@ class EventsTest {
         assertEquals(4, EventManager.guaranteedDay(7));
         assertEquals(3, EventManager.guaranteedDay(5));
         assertEquals(4, EventManager.guaranteedDay(8));
-        assertTrue(m.rollDayEvent(4, 7, new FixedRoller(1)).get() instanceof com.handana.events.base.GuaranteedEvent);
-        assertTrue(m.rollDayEvent(2, 7, new FixedRoller(1)).get() instanceof com.handana.events.base.DailyEvent);
-        assertTrue(m.rollDayEvent(2, 7, new FixedRoller(31)).isEmpty());   // 31 > 30%
+        assertTrue(
+                m.rollDayEvent(4, 7, new FixedRoller(1)).get()
+                        instanceof com.handana.events.base.GuaranteedEvent);
+        assertTrue(
+                m.rollDayEvent(2, 7, new FixedRoller(1)).get()
+                        instanceof com.handana.events.base.DailyEvent);
+        assertTrue(m.rollDayEvent(2, 7, new FixedRoller(31)).isEmpty()); // 31 > 30%
         assertTrue(m.rollDayEvent(2, 7, new FixedRoller(30)).isPresent()); // boundary
     }
 }

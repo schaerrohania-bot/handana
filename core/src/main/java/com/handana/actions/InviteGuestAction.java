@@ -12,21 +12,30 @@ import com.handana.model.npcs.NonLocal;
 public class InviteGuestAction extends CommandAction {
     private final NonLocal guest;
 
-    public InviteGuestAction(NonLocal guest) { this.guest = guest; }
+    public InviteGuestAction(NonLocal guest) {
+        this.guest = guest;
+    }
 
+    /** Only for someone not already invited. */
     @Override
     public boolean canDo(GameContext context) {
         return guest != null && !context.getPlan().getInvitedGuests().contains(guest);
     }
 
-    @Override public int apCost(GameContext context) { return 0; }
+    @Override
+    public int apCost(GameContext context) {
+        return 0;
+    }
 
+    /** Refuses if the guest cannot be reached right now. */
     @Override
     protected void validate(GameContext context) throws GameException {
         Phase phase = context.getScheduler().getCurrentPhase(context.getPlayer());
-        if (!guest.isAvailable(phase)) throw new NpcUnavailableException(guest.getName(), guest.getNextAvailablePhase());
+        if (!guest.isAvailable(phase))
+            throw new NpcUnavailableException(guest.getName(), guest.getNextAvailablePhase());
     }
 
+    /** Adds the guest to the headcount. */
     @Override
     public String execute(GameContext context) {
         context.getPlan().inviteGuest(guest);

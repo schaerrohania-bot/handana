@@ -8,13 +8,16 @@ import com.handana.endings.rules.LechonLangRule;
 import com.handana.endings.rules.ScoreRule;
 import com.handana.endings.rules.WalangFiestaRule;
 import com.handana.scoring.core.ScoreResult;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Checks the secret endings first (in priority order), then picks the normal ending from the score. */
+/**
+ * Checks the secret endings first (in priority order), then picks the normal ending from the score.
+ */
 @Author(name = "TBD", date = "2026-12-01")
 public class EndingSelector {
     private final Map<EndingId, EndingRule> orderedRules;
@@ -26,9 +29,11 @@ public class EndingSelector {
 
     /** The bands from the design doc: BAD 0-39, MEH 40-64, GOOD 65-84, BEST 85-100. */
     public static EndingSelector standard() {
-        return fromRanges(List.of(
-            new EndingInfo("BAD", 0, 39, "", ""), new EndingInfo("MEH", 40, 64, "", ""),
-            new EndingInfo("GOOD", 65, 84, "", ""), new EndingInfo("BEST", 85, 100, "", "")));
+        return fromRanges(
+                List.of(
+                        new EndingInfo("BAD", 0, 39, "", ""), new EndingInfo("MEH", 40, 64, "", ""),
+                        new EndingInfo("GOOD", 65, 84, "", ""),
+                                new EndingInfo("BEST", 85, 100, "", "")));
     }
 
     /** Builds the bands from endings.json so the thresholds are data, not code. */
@@ -47,6 +52,7 @@ public class EndingSelector {
         return new EndingSelector(rules);
     }
 
+    /** Returns the first ending whose rule matches. Secret endings are checked first. */
     public EndingId select(ScoreResult result) {
         for (Map.Entry<EndingId, EndingRule> e : orderedRules.entrySet()) {
             if (e.getValue().matches(result)) return e.getKey();

@@ -4,6 +4,7 @@ import com.handana.annotations.Author;
 import com.handana.engine.core.GameContext;
 import com.handana.events.base.DailyEvent;
 
+/** Everything costs more AP today. */
 @Author(name = "TBD", date = "2026-12-01")
 public class PriceHike extends DailyEvent {
     private final double multiplier;
@@ -19,5 +20,8 @@ public class PriceHike extends DailyEvent {
         context.getPriceCalculator().addDaily(new com.handana.engine.pricing.PriceHike(scaled));
     }
 
-    @Override public boolean isGood() { return false; }
+    @Override
+    public boolean isGood() {
+        return false;
+    }
 }

@@ -13,5 +13,7 @@ public class HudPanel implements GameObserver {
         if (event != null) latestStatus = event.toString();
     }
 
-    public String getLatestStatus() { return latestStatus; }
+    public String getLatestStatus() {
+        return latestStatus;
+    }
 }

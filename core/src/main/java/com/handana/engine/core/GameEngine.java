@@ -1,7 +1,7 @@
 package com.handana.engine.core;
 
-import com.handana.annotations.Author;
 import com.handana.actions.CommandAction;
+import com.handana.annotations.Author;
 import com.handana.archetypes.Archetype;
 import com.handana.data.GameData;
 import com.handana.data.factories.ArchetypeFactory;
@@ -13,13 +13,14 @@ import com.handana.events.base.GameEvent;
 import com.handana.events.guaranteed.ElectionTakeover;
 import com.handana.exceptions.CorruptedSaveException;
 import com.handana.exceptions.GameException;
-import com.handana.model.npcs.NPC;
-import com.handana.model.player.Player;
-import com.handana.model.plan.Headcount;
 import com.handana.model.items.Talent;
+import com.handana.model.npcs.NPC;
+import com.handana.model.plan.Headcount;
+import com.handana.model.player.Player;
 import com.handana.scoring.core.EvaluationInput;
 import com.handana.scoring.core.ScoreCalculator;
 import com.handana.scoring.core.ScoreResult;
+
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -28,8 +29,8 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Facade: the UI talks to this one class. It runs the day loop
- * (beginDay -> actions -> endDay, repeated) and then {@link #resolveFiesta()}.
+ * Facade: the UI talks to this one class. It runs the day loop (beginDay -> actions -> endDay,
+ * repeated) and then {@link #resolveFiesta()}.
  */
 @Author(name = "TBD", date = "2026-12-01")
 public final class GameEngine {
@@ -53,8 +54,14 @@ public final class GameEngine {
         startNewGame(archetypes.create("BASE_GUY"));
     }
 
+    /** Starts a fresh game with the default player name. */
     public void startNewGame(Archetype archetype) {
-        startNewGame(new Player(DEFAULT_PLAYER_NAME, archetype));
+        startNewGame(archetype, DEFAULT_PLAYER_NAME);
+    }
+
+    /** Starts a game with the name the player typed (only the Base Guy asks for one). */
+    public void startNewGame(Archetype archetype, String playerName) {
+        startNewGame(new Player(playerName, archetype));
     }
 
     public void startNewGame(Player player) {
@@ -67,9 +74,13 @@ public final class GameEngine {
         endOfDayEvent = null;
     }
 
-    // ---- the day loop -----------------------------------------------------------------------------------
+    // ---- the day loop
+    // -----------------------------------------------------------------------------------
 
-    /** Wake up: roll AP, reset the day's shop closures and prices, roll the event, and offer the daily favor. */
+    /**
+     * Wake up: roll AP, reset the day's shop closures and prices, roll the event, and offer the
+     * daily favor.
+     */
     public DayStart beginDay() {
         Player player = context.getPlayer();
         context.getWorld().startNewDay();
@@ -79,7 +90,10 @@ public final class GameEngine {
         int ap = context.getScheduler().startDay(player, context.getRoller());
 
         int totalDays = player.getArchetype().getTotalDays();
-        todaysEvent = eventManager.rollDayEvent(player.getCurrentDay(), totalDays, context.getEventRoller()).orElse(null);
+        todaysEvent =
+                eventManager
+                        .rollDayEvent(player.getCurrentDay(), totalDays, context.getEventRoller())
+                        .orElse(null);
         endOfDayEvent = null;
         if (todaysEvent != null) {
             if (todaysEvent.getTiming() == GameEvent.Timing.END_OF_DAY) {
@@ -92,6 +106,7 @@ public final class GameEngine {
         return new DayStart(player.getCurrentDay(), ap, Optional.ofNullable(todaysEvent));
     }
 
+    /** Runs a player action (buy, move, talk...). */
     public void executeAction(CommandAction action) throws GameException {
         action.perform(context);
     }
@@ -109,10 +124,15 @@ public final class GameEngine {
         }
     }
 
-    /** Runs the end-of-day event (Bagyo), counts a missed mandatory favor, and moves to the next day. */
+    /**
+     * Runs the end-of-day event (Bagyo), counts a missed mandatory favor, and moves to the next
+     * day.
+     */
     public void endDay() {
         if (endOfDayEvent != null) endOfDayEvent.run(context);
-        context.getPendingFavor().filter(f -> f.mandatory()).ifPresent(f -> context.incrementMissedFavors());
+        context.getPendingFavor()
+                .filter(f -> f.mandatory())
+                .ifPresent(f -> context.incrementMissedFavors());
         context.clearPendingFavor();
         Player player = context.getPlayer();
         player.advanceDay();
@@ -123,15 +143,17 @@ public final class GameEngine {
 
     /** The day after the last prep day. */
     public boolean isFiestaDay() {
-        return context.getPlayer().getCurrentDay() > context.getPlayer().getArchetype().getTotalDays();
+        return context.getPlayer().getCurrentDay()
+                > context.getPlayer().getArchetype().getTotalDays();
     }
 
-    // ---- the fiesta ---------------------------------------------------------------------------------------
+    // ---- the fiesta
+    // ---------------------------------------------------------------------------------------
 
     /**
-     * Simulates fiesta day and returns the score with its ending set.
-     * If Viral Post happened, each booked talent rolls a d20 first and cancels on 1-5.
-     * TODO(backup-talent): paying double AP for a replacement is not offered yet.
+     * Simulates fiesta day and returns the score with its ending set. If Viral Post happened, each
+     * booked talent rolls a d20 first and cancels on 1-5. TODO(backup-talent): paying double AP for
+     * a replacement is not offered yet.
      */
     public ScoreResult resolveFiesta() {
         var plan = context.getPlan();
@@ -147,20 +169,35 @@ public final class GameEngine {
         guests.addAll(plan.getInvitedGuests());
         if (plan.isChurchContacted()) guests.add(data.getPriest());
 
-        EvaluationInput input = EvaluationInput.create(plan, context.getPlayer().getArchetype(), guests,
-            new Headcount().calculate(plan), rolls, context.getStoryPoints(), context.getMissedFavors(),
-            context.getTotalApSpent());
+        EvaluationInput input =
+                EvaluationInput.create(
+                        plan,
+                        context.getPlayer().getArchetype(),
+                        guests,
+                        new Headcount().calculate(plan),
+                        rolls,
+                        context.getStoryPoints(),
+                        context.getMissedFavors(),
+                        context.getTotalApSpent());
         ScoreResult scored = new ScoreCalculator().calculate(input);
         EndingId ending = EndingSelector.fromRanges(data.getEndingRanges()).select(scored);
         context.notifyObservers(EndingTracker.PREFIX + ending.name());
         return scored.toBuilder().endingId(ending.name()).build();
     }
 
-    // ---- saving -------------------------------------------------------------------------------------------
+    // ---- saving
+    // -------------------------------------------------------------------------------------------
 
+    /** Writes the game to a save file. */
     public void save(File file) throws CorruptedSaveException {
-        saveManager.save(file, context.getPlayer().getArchetype().getKey(), context.getPlayer(),
-            context.getScheduler(), context.getPlan(), context.getDeliveryQueue(), context);
+        saveManager.save(
+                file,
+                context.getPlayer().getArchetype().getKey(),
+                context.getPlayer(),
+                context.getScheduler(),
+                context.getPlan(),
+                context.getDeliveryQueue(),
+                context);
     }
 
     /** Loads a save; a bad file starts a new game and sets a message for the UI to show. */
@@ -168,8 +205,13 @@ public final class GameEngine {
         try {
             Archetype archetype = archetypes.create(saveManager.readArchetypeKey(file));
             startNewGame(archetype);
-            saveManager.load(file, context.getPlayer(), context.getScheduler(), context.getPlan(),
-                context.getDeliveryQueue(), context);
+            saveManager.load(
+                    file,
+                    context.getPlayer(),
+                    context.getScheduler(),
+                    context.getPlan(),
+                    context.getDeliveryQueue(),
+                    context);
             lastSystemMessage = "Save loaded.";
         } catch (CorruptedSaveException | IllegalArgumentException e) {
             startNewGame(archetypes.create("BASE_GUY"));
@@ -177,9 +219,23 @@ public final class GameEngine {
         }
     }
 
-    public GameContext getContext() { return context; }
-    public GameData getData() { return data; }
-    public Optional<GameEvent> getTodaysEvent() { return Optional.ofNullable(todaysEvent); }
-    public EndingTracker getEndingTracker() { return endingTracker; }
-    public String getLastSystemMessage() { return lastSystemMessage; }
+    public GameContext getContext() {
+        return context;
+    }
+
+    public GameData getData() {
+        return data;
+    }
+
+    public Optional<GameEvent> getTodaysEvent() {
+        return Optional.ofNullable(todaysEvent);
+    }
+
+    public EndingTracker getEndingTracker() {
+        return endingTracker;
+    }
+
+    public String getLastSystemMessage() {
+        return lastSystemMessage;
+    }
 }

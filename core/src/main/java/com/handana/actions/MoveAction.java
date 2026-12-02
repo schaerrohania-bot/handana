@@ -12,15 +12,22 @@ import com.handana.model.places.Place;
 public class MoveAction extends CommandAction {
     private final Place destination;
 
-    public MoveAction(Place destination) { this.destination = destination; }
+    public MoveAction(Place destination) {
+        this.destination = destination;
+    }
 
+    /** Only to a place right next to the current one. */
     @Override
     public boolean canDo(GameContext context) {
         return destination != null && context.getCurrentPlace().isAdjacentTo(destination);
     }
 
-    @Override public int apCost(GameContext context) { return 0; }
+    @Override
+    public int apCost(GameContext context) {
+        return 0;
+    }
 
+    /** Refuses if the destination is closed right now. */
     @Override
     protected void validate(GameContext context) throws GameException {
         Phase phase = context.getScheduler().getCurrentPhase(context.getPlayer());
@@ -29,6 +36,7 @@ public class MoveAction extends CommandAction {
         }
     }
 
+    /** Moves the player. */
     @Override
     public String execute(GameContext context) {
         context.setCurrentPlace(destination);

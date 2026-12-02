@@ -1,6 +1,5 @@
 package com.handana.ui.states;
 
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.utils.Align;
 import com.handana.annotations.Author;
 import com.handana.data.content.DialogueBank;
@@ -8,13 +7,14 @@ import com.handana.engine.core.GameEngine;
 import com.handana.ui.app.HandanaGame;
 import com.handana.ui.assets.ArtCatalog;
 import com.handana.ui.graphics.SceneRenderer;
+
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * The opening story: shared panels, then the archetype's own panel, then the Day 1 arrival scene.
- * Panel N uses art/story/panel_N.png.
- * TODO(story): the Day 1 plaza introduction line for IDGAF differs in the doc and is not in dialogue.json yet.
+ * Panel N uses art/story/panel_N.png. TODO(story): the Day 1 plaza introduction line for IDGAF
+ * differs in the doc and is not in dialogue.json yet.
  */
 @Author(name = "TBD", date = "2026-12-01")
 public class StoryState extends GameState {
@@ -39,7 +39,8 @@ public class StoryState extends GameState {
         }
     }
 
-    @Override public void update(float delta) {}
+    @Override
+    public void update(float delta) {}
 
     @Override
     public void render() {
@@ -48,8 +49,16 @@ public class StoryState extends GameState {
         renderer.drawImage(ArtCatalog.storyPanel(index + 1), 0, 120, SceneRenderer.WIDTH, 240);
         renderer.drawBox(0, 0, SceneRenderer.WIDTH, 120, 0f, 0f, 0f, 0.75f);
         renderer.getAssets().font().setColor(1, 1, 1, 1);
-        renderer.getAssets().font().draw(renderer.getBatch(), panels.get(index), 20, 105,
-            SceneRenderer.WIDTH - 40, Align.left, true);
+        renderer.getAssets()
+                .font()
+                .draw(
+                        renderer.getBatch(),
+                        panels.get(index),
+                        20,
+                        105,
+                        SceneRenderer.WIDTH - 40,
+                        Align.left,
+                        true);
         end();
     }
 }

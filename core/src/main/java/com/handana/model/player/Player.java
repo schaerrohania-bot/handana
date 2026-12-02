@@ -1,13 +1,17 @@
 package com.handana.model.player;
 
-import com.handana.annotations.Author;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.handana.annotations.Author;
 import com.handana.annotations.NonNegative;
 import com.handana.archetypes.Archetype;
 import com.handana.engine.contracts.Savable;
 import com.handana.exceptions.InsufficientApException;
 
+/**
+ * The player: archetype, current day and AP. AP only changes through spendAp, refreshAp and
+ * grantAp.
+ */
 @Author(name = "TBD", date = "2026-12-01")
 public class Player implements Savable {
     private static final Gson GSON = new Gson();
@@ -36,6 +40,7 @@ public class Player implements Savable {
         this.maxDailyAp += bonus;
     }
 
+    /** Spends AP, or throws with the exact amount missing. */
     public void spendAp(@NonNegative int cost) throws InsufficientApException {
         if (cost < 0) {
             throw new IllegalArgumentException("AP cost cannot be negative: " + cost);
@@ -46,12 +51,30 @@ public class Player implements Savable {
         ap -= cost;
     }
 
-    public void advanceDay() { currentDay++; }
-    public String getName() { return name; }
-    public Archetype getArchetype() { return archetype; }
-    public int getCurrentDay() { return currentDay; }
-    public int getAp() { return ap; }
-    public int getMaxDailyAp() { return maxDailyAp; }
+    /** Moves to the next day. */
+    public void advanceDay() {
+        currentDay++;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Archetype getArchetype() {
+        return archetype;
+    }
+
+    public int getCurrentDay() {
+        return currentDay;
+    }
+
+    public int getAp() {
+        return ap;
+    }
+
+    public int getMaxDailyAp() {
+        return maxDailyAp;
+    }
 
     @Override
     public String toJson() {

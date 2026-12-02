@@ -9,5 +9,7 @@ public class AmbulanceRule implements EndingRule {
     public static final int THRESHOLD = 3;
 
     @Override
-    public boolean matches(ScoreResult result) { return result.getAllergicGuestsAffected() >= THRESHOLD; }
+    public boolean matches(ScoreResult result) {
+        return result.getAllergicGuestsAffected() >= THRESHOLD;
+    }
 }

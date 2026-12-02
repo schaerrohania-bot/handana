@@ -4,9 +4,12 @@ import com.handana.annotations.Author;
 import com.handana.engine.core.GameContext;
 import com.handana.events.base.DailyEvent;
 
+/** A booked local artist or celebrity cancels, leaving the stage empty. */
 @Author(name = "TBD", date = "2026-12-01")
 public class TalentCancels extends DailyEvent {
-    public TalentCancels() { super("TalentCancels", "Talent Cancels"); }
+    public TalentCancels() {
+        super("TalentCancels", "Talent Cancels");
+    }
 
     @Override
     public void apply(GameContext context) {
@@ -15,5 +18,8 @@ public class TalentCancels extends DailyEvent {
         }
     }
 
-    @Override public boolean isGood() { return false; }
+    @Override
+    public boolean isGood() {
+        return false;
+    }
 }

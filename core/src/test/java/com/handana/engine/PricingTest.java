@@ -9,6 +9,7 @@ import com.handana.engine.pricing.PriceCalculator;
 import com.handana.engine.pricing.PriceHike;
 import com.handana.engine.pricing.SurpriseDiscount;
 import com.handana.engine.pricing.ViralPostSurcharge;
+
 import org.junit.jupiter.api.Test;
 
 class PricingTest {
@@ -20,8 +21,8 @@ class PricingTest {
     @Test
     void procrastinatorPaysThreeQuarters() {
         PriceCalculator c = PriceCalculator.forArchetype(new Procrastinator());
-        assertEquals(8, c.calculate(10));   // 7.5 rounds half up
-        assertEquals(5, c.calculate(7));    // 5.25
+        assertEquals(8, c.calculate(10)); // 7.5 rounds half up
+        assertEquals(5, c.calculate(7)); // 5.25
     }
 
     @Test

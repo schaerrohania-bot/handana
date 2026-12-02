@@ -4,6 +4,7 @@ import com.handana.annotations.Author;
 import com.handana.model.plan.Tray;
 import com.handana.scoring.core.Evaluatable;
 import com.handana.scoring.core.EvaluationInput;
+
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -14,9 +15,11 @@ public class FoodScore implements Evaluatable {
     public double evaluate(EvaluationInput input) {
         List<Tray> trays = input.plan().getTrays();
         if (trays.isEmpty()) return 0.0;
-        long unique = trays.stream().map(t -> t.getDish().getName()).collect(Collectors.toSet()).size();
+        long unique =
+                trays.stream().map(t -> t.getDish().getName()).collect(Collectors.toSet()).size();
         double variety = Math.min(10.0, unique * 2.0);
-        double avgStars = trays.stream().mapToInt(t -> t.getStar().getValue()).average().orElse(0.0);
+        double avgStars =
+                trays.stream().mapToInt(t -> t.getStar().getValue()).average().orElse(0.0);
         double quality = Math.max(0.0, Math.min(10.0, (avgStars / 3.0) * 10.0));
         return variety + quality;
     }
