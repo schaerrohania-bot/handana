@@ -6,7 +6,7 @@
       "group": "Elder",
       "availability": [
         "MORNING",
-        "NOON"
+        "NOON" 
       ],
       "likes": [
         "Fresh Flowers & Sampaguita Garlands",
@@ -17,7 +17,8 @@
         "Ice Cream"
       ],
       "allergy": "Shellfish",
-      "greeting": "Umuwi ka pala! Kamusta ang kolehiyo?"
+      "greeting": "Umuwi ka pala! Kamusta ang kolehiyo?",
+      "location": ""
     },
     {
       "id": 2,
@@ -35,7 +36,8 @@
         "Fruit Salad"
       ],
       "allergy": null,
-      "greeting": "Malaki ka na... Okay lang ba ang nanay mo?"
+      "greeting": "Malaki ka na... Okay lang ba ang nanay mo?",
+      "location": ""
     },
     {
       "id": 3,
@@ -52,7 +54,9 @@
         "Dinuguan"
       ],
       "allergy": null,
-      "greeting": ""
+      "greeting": "",
+      "location": ""
+
     },
     {
       "id": 4,
@@ -68,7 +72,8 @@
       ],
       "dislikes": [],
       "allergy": "Peanut",
-      "greeting": "Laro tayo ng patintero!"
+      "greeting": "Laro tayo ng patintero!",
+      "location": ""
     },
     {
       "id": 5,
@@ -89,7 +94,8 @@
         "Kansi"
       ],
       "allergy": null,
-      "greeting": "Grabe, ang tagal nating hindi nagkita! Kamusta ka na?"
+      "greeting": "Grabe, ang tagal nating hindi nagkita! Kamusta ka na?",
+      "location": ""
     },
     {
       "id": 6,
@@ -106,7 +112,8 @@
         "Karaoke"
       ],
       "allergy": null,
-      "greeting": "Mag-ingat sa kanto ha, may aso kaming mabangis."
+      "greeting": "Mag-ingat sa kanto ha, may aso kaming mabangis.",
+      "location": ""
     },
     {
       "id": 7,
@@ -123,7 +130,8 @@
         "Fruit Salad"
       ],
       "allergy": null,
-      "greeting": "Pasensya sa ingay kung may narinig ka kagabi, may nag-karaoke kasi."
+      "greeting": "Pasensya sa ingay kung may narinig ka kagabi, may nag-karaoke kasi.",
+      "location": ""
     },
     {
       "id": 8,
@@ -143,7 +151,8 @@
         "Kansi"
       ],
       "allergy": "Egg",
-      "greeting": "Habulin mo ako! Hindi mo ako mahuhuli!"
+      "greeting": "Habulin mo ako! Hindi mo ako mahuhuli!",
+      "location": ""
     },
     {
       "id": 9,
@@ -161,7 +170,8 @@
         "Karaoke"
       ],
       "allergy": "Milk",
-      "greeting": "Naku, ang bilis ng panahon. Parang kahapon lang, sanggol ka pa."
+      "greeting": "Naku, ang bilis ng panahon. Parang kahapon lang, sanggol ka pa.",
+      "location": ""
     },
     {
       "id": 10,
@@ -176,7 +186,8 @@
       ],
       "dislikes": [],
       "allergy": null,
-      "greeting": "May nobya ka na ba? Mag-aral ka muna ng maigi."
+      "greeting": "May nobya ka na ba? Mag-aral ka muna ng maigi.",
+      "location": ""
     },
     {
       "id": 11,
@@ -195,7 +206,8 @@
         "Buko Pandan"
       ],
       "allergy": null,
-      "greeting": "Kelan ka babalik sa kolehiyo? Sabihan mo ako, bigyan kita extra na pera."
+      "greeting": "Kelan ka babalik sa kolehiyo? Sabihan mo ako, bigyan kita extra na pera.",
+      "location": ""
     },
     {
       "id": 12,
@@ -215,7 +227,8 @@
         "Pancit Bihon"
       ],
       "allergy": null,
-      "greeting": "Balita ko sa malayo ka nagccollege! Kamusta naman?"
+      "greeting": "Balita ko sa malayo ka nagccollege! Kamusta naman?",
+      "location": ""
     },
     {
       "id": 13,
@@ -233,7 +246,8 @@
         "Sisig"
       ],
       "allergy": null,
-      "greeting": "Ikaw po ba yung nag-aayos ng fiesta?"
+      "greeting": "Ikaw po ba yung nag-aayos ng fiesta?",
+      "location": ""
     },
     {
       "id": 14,
@@ -252,7 +266,8 @@
         "Buttered Shrimp"
       ],
       "allergy": null,
-      "greeting": "Salamat sa Diyos at ligtas kang nakauwi. Okay lang ba ang byahe mo?"
+      "greeting": "Salamat sa Diyos at ligtas kang nakauwi. Okay lang ba ang byahe mo?",
+      "location": ""
     },
     {
       "id": 15,
@@ -268,7 +283,8 @@
       ],
       "dislikes": [],
       "allergy": null,
-      "greeting": "Dito ka na pala! Catch up tayo kung hindi ka busy!"
+      "greeting": "Dito ka na pala! Catch up tayo kung hindi ka busy!",
+      "location": ""
     },
     {
       "id": 16,
@@ -285,7 +301,8 @@
         "Fruit Salad"
       ],
       "allergy": "Soy",
-      "greeting": "Ikaw pala yan! Miss ko na mag-comp shop kasama ka!"
+      "greeting": "Ikaw pala yan! Miss ko na mag-comp shop kasama ka!",
+      "location": ""
     },
     {
       "id": 17,
@@ -303,7 +320,8 @@
         "Ice Cream"
       ],
       "allergy": null,
-      "greeting": "Uy, kelan ka nakauwi? Sabihin mo kay mama mo na sa katapusan ko na babayaran utang ko sa kanya."
+      "greeting": "Uy, kelan ka nakauwi? Sabihin mo kay mama mo na sa katapusan ko na babayaran utang ko sa kanya.",
+      "location": ""
     },
     {
       "id": 18,
@@ -320,7 +338,8 @@
         "Puto"
       ],
       "allergy": null,
-      "greeting": "Ang laki ng pinagbago mo. Parang hindi na kita kilala! Kamusta ka na?"
+      "greeting": "Ang laki ng pinagbago mo. Parang hindi na kita kilala! Kamusta ka na?",
+      "location": ""
     },
     {
       "id": 19,
@@ -337,7 +356,8 @@
       ],
       "dislikes": [],
       "allergy": null,
-      "greeting": ""
+      "greeting": "",
+      "location": ""
     },
     {
       "id": 20,
@@ -356,7 +376,8 @@
         "Ice Cream"
       ],
       "allergy": null,
-      "greeting": "Kamukha mo talaga ang nanay mo! Kamusta na sya ngayon?"
+      "greeting": "Kamukha mo talaga ang nanay mo! Kamusta na sya ngayon?",
+      "location": ""
     }
   ],
   "nonLocals": [
@@ -723,27 +744,32 @@
     {
       "name": "Aling Tina",
       "type": "Local, Public Market",
-      "greeting": "Sariwa pa 'yan! Galing pa sa bukid kaninang madaling-araw."
+      "greeting": "Sariwa pa 'yan! Galing pa sa bukid kaninang madaling-araw.",
+      "location": ""
     },
     {
       "name": "Mang Jun-Jun",
       "type": "Local, Grocery Store",
-      "greeting": "Mura lang dito. 'Wag lang masyadong pihikan, ha!"
+      "greeting": "Mura lang dito. 'Wag lang masyadong pihikan, ha!",
+      "location": ""
     },
     {
       "name": "Tita Jo",
       "type": "Outsourced",
-      "greeting": "Catering ni Tita Jo! Dalawang araw ang hintay, kaya mag-order ka nang maaga."
+      "greeting": "Catering ni Tita Jo! Dalawang araw ang hintay, kaya mag-order ka nang maaga.",
+      "location": ""
     },
     {
       "name": "Ate Maya",
       "type": "Local, DecoStore1",
-      "greeting": "Mura, maganda, pero 'wag mong masyadong pagurin ang mga gamit, ha."
+      "greeting": "Mura, maganda, pero 'wag mong masyadong pagurin ang mga gamit, ha.",
+      "location": ""
     },
     {
       "name": "Kuya Jan-Jan",
       "type": "Local, DecoStore2",
-      "greeting": "Matibay 'yan, pang-habambuhay! Medyo mahal lang."
+      "greeting": "Matibay 'yan, pang-habambuhay! Medyo mahal lang.",
+      "location": ""
     }
   ],
   "priest": {
@@ -759,7 +785,8 @@
     ],
     "dislikes": [],
     "allergy": null,
-    "greeting": "Anak, nandito ka na pala. Ano'ng maitutulong ko para sa prusisyon?"
+    "greeting": "Anak, nandito ka na pala. Ano'ng maitutulong ko para sa prusisyon?",
+    "location": ""
   },
   "celebrities": [
     {
