@@ -8,6 +8,7 @@ import com.handana.TestData;
 import com.handana.archetypes.Archetype;
 import com.handana.archetypes.BaseGuy;
 import com.handana.archetypes.Idgaf;
+import com.handana.archetypes.Perfectionist;
 import com.handana.engine.core.EventManager;
 import com.handana.engine.core.GameContext;
 import com.handana.engine.dice.FixedRoller;
@@ -183,5 +184,26 @@ class EventsTest {
                         instanceof com.handana.events.base.DailyEvent);
         assertTrue(m.rollDayEvent(2, 7, new FixedRoller(31)).isEmpty()); // 31 > 30%
         assertTrue(m.rollDayEvent(2, 7, new FixedRoller(30)).isPresent()); // boundary
+    }
+
+    @Test
+    void viralPostRaisesPerformerFeesByThirtyPercentToo() {
+        var data = TestData.get();
+        GameContext c = ctx(new BaseGuy(), 1);
+        assertEquals(10, c.getPriceCalculator().calculate(data.talent("Local Artist")));
+        new ViralPost(15, 1.3).run(c);
+        assertEquals(13, c.getPriceCalculator().calculate(data.talent("Local Artist"))); // 10 x 1.3
+        assertEquals(
+                33, c.getPriceCalculator().calculate(data.talent("Celebrity"))); // 32.5 rounds up
+    }
+
+    @Test
+    void perfectionistTalentOnlyPaysTheViralPostRise() {
+        var data = TestData.get();
+        GameContext c = ctx(new Perfectionist(), 1);
+        new ViralPost(15, 1.3).run(c);
+        assertEquals(13, c.getPriceCalculator().calculate(data.talent("Local Artist"))); // no 2x
+        assertEquals(
+                31, c.getPriceCalculator().calculate(data.dish("Pork Barbeque"))); // 12 x 2 x 1.3
     }
 }

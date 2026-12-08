@@ -6,7 +6,8 @@ import com.handana.engine.pricing.ViralPostSurcharge;
 import com.handana.events.base.GuaranteedEvent;
 
 /**
- * +15 unnamed visitors, every shop raises prices 30%, and booked talent may cancel before the
+ * +15 unnamed visitors, every price rises 30% for the rest of the game (shops AND performer fees,
+ * because both go through the same PriceCalculator), and booked talent may cancel before the
  * fiesta.
  */
 @Author(name = "TBD", date = "2026-12-01")

@@ -23,7 +23,7 @@ public class OrderAction extends CommandAction {
 
     @Override
     public int apCost(GameContext context) {
-        return context.getPriceCalculator().calculate(dish.getBaseCost());
+        return context.getPriceCalculator().calculate(dish);
     }
 
     /** Rolls the quality and queues the tray to arrive in 2 days. */

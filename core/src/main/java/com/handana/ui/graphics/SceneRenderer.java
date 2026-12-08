@@ -2,20 +2,25 @@ package com.handana.ui.graphics;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.NinePatch;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Matrix4;
+import com.badlogic.gdx.utils.Align;
 import com.handana.annotations.Author;
 import com.handana.engine.time.Phase;
+import com.handana.ui.assets.ArtCatalog;
 import com.handana.ui.assets.GameAssets;
+import com.handana.ui.layout.Rect;
+import com.handana.ui.layout.ScreenSpec;
 
 /**
  * Draws backgrounds, tints, portraits and text. Everything is positioned in virtual pixels
- * (640x360); the viewport scales that to the window.
+ * (800x600, 4:3); the viewport scales that to the window.
  */
 @Author(name = "TBD", date = "2026-12-01")
 public class SceneRenderer {
-    public static final float WIDTH = 640f;
-    public static final float HEIGHT = 360f;
+    public static final float WIDTH = ScreenSpec.WIDTH;
+    public static final float HEIGHT = ScreenSpec.HEIGHT;
 
     private final SpriteBatch batch = new SpriteBatch();
     private final GameAssets assets;
@@ -129,5 +134,75 @@ public class SceneRenderer {
 
     public void dispose() {
         batch.dispose();
+    }
+
+    public static final Color TEXT_DARK = new Color(0.30f, 0.17f, 0.10f, 1f);
+    public static final Color TEXT_BAD = new Color(0.75f, 0.15f, 0.10f, 1f);
+    public static final Color TEXT_DISABLED = new Color(0.50f, 0.42f, 0.35f, 1f);
+
+    /**
+     * A message window (9-patch from the UI pack, or a plain tan box if the picture is missing).
+     */
+    public void drawWindow(Rect r) {
+        drawFrame(ArtCatalog.UI_WINDOW, 8, r, 1f, 0.91f, 0.80f, 0.62f);
+    }
+
+    /** An item frame. */
+    public void drawSlot(Rect r) {
+        drawFrame(ArtCatalog.UI_SLOT, 6, r, 1f, 0.88f, 0.75f, 0.55f);
+    }
+
+    /** A clickable button. Hovered buttons get the darker frame; disabled ones are faded. */
+    public void drawButton(Rect r, String label, boolean hovered, boolean enabled) {
+        if (hovered && enabled) {
+            drawFrame(ArtCatalog.UI_BUTTON_HOVER, 6, r, 1f, 0.78f, 0.62f, 0.42f);
+        } else {
+            drawFrame(ArtCatalog.UI_BUTTON, 6, r, enabled ? 1f : 0.6f, 0.85f, 0.72f, 0.52f);
+        }
+        drawTextCentered(label, r, enabled ? TEXT_DARK : TEXT_DISABLED);
+    }
+
+    private void drawFrame(
+            String path, int inset, Rect r, float opacity, float fr, float fg, float fb) {
+        NinePatch patch = assets.ninePatch(path, inset);
+        if (patch == null) {
+            drawBox(r.x(), r.y(), r.w(), r.h(), fr, fg, fb, opacity);
+            return;
+        }
+        batch.setColor(1, 1, 1, opacity * alpha);
+        patch.draw(batch, r.x(), r.y(), r.w(), r.h());
+        batch.setColor(Color.WHITE);
+    }
+
+    /**
+     * Draws a picture. If the file does not exist yet, a coloured placeholder is drawn with the
+     * label written on it, so missing art is easy to spot and name.
+     */
+    public void drawSprite(String artPath, String label, Rect r) {
+        drawImage(artPath, r.x(), r.y(), r.w(), r.h());
+        if (assets.isPlaceholder(artPath)) {
+            assets.font().setColor(Color.WHITE);
+            assets.font()
+                    .draw(
+                            batch,
+                            label,
+                            r.x() + 2,
+                            r.y() + r.h() / 2 + 8,
+                            r.w() - 4,
+                            Align.center,
+                            true);
+        }
+    }
+
+    /** Text centred horizontally and vertically in a rectangle. */
+    public void drawTextCentered(String text, Rect r, Color color) {
+        assets.font().setColor(color);
+        assets.font().draw(batch, text, r.x(), r.y() + r.h() / 2 + 8, r.w(), Align.center, false);
+    }
+
+    /** Text that wraps at the given width. y is the top of the first line. */
+    public void drawWrapped(String text, float x, float y, float width, Color color) {
+        assets.font().setColor(color);
+        assets.font().draw(batch, text, x, y, width, Align.left, true);
     }
 }

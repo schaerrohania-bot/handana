@@ -43,7 +43,8 @@ public class NPCFactory {
                             group(r),
                             phases(r),
                             str(r, "greeting", ""),
-                            prefs(r)));
+                            prefs(r),
+                            "HOME".equalsIgnoreCase(str(r, "location", ""))));
         }
         return out;
     }

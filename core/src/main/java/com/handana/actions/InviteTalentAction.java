@@ -20,7 +20,7 @@ public class InviteTalentAction extends CommandAction {
 
     @Override
     public int apCost(GameContext context) {
-        return context.getPriceCalculator().calculate(talent.getBaseCost());
+        return context.getPriceCalculator().calculate(talent);
     }
 
     /** Books the act for the fiesta. */

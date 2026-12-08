@@ -10,10 +10,15 @@ simple and use placeholder art until real art is dropped in.
 2. In the project folder run `gradle wrapper` once (creates `gradlew`), then:
    * play: `./gradlew lwjgl3:run`
    * tests: `./gradlew core:test`
+   * format the code: `./gradlew spotlessApply` (fixes it) or `./gradlew spotlessCheck` (only reports problems)
 3. IntelliJ IDEA: *Open* the folder and pick `build.gradle` ("Open as project"). Eclipse: *Import > Gradle project*.
 
-Controls today: Enter/Space/tap to advance; arrows to look at neighbouring places, Enter to go there; `S` sleep;
-`C` contact church (while standing in the church).
+Controls: it is played with the mouse.
+* Arrow buttons (or the arrow keys) look at the neighbouring place; **Go** walks there (Enter works too).
+* In the place you are standing in: click a person to talk (Ask shows what they like and dislike as sprites; Padre Theo can
+  arrange the procession), click **Buy** under an item in a shop, click **Sleep** at Home (S works too).
+* **Phone** (or P) lists relatives and friends; **Invite** sends the general invite message and shows their reply.
+* Esc closes a window. F11 toggles full screen (the picture stays 4:3 with black bars).
 
 ## Layout
 
@@ -37,7 +42,8 @@ docs/          DESIGN_DOC_ISSUES.md  <- read this: problems and open questions i
 
 Put a PNG with the exact name in the right folder; the game picks it up. `assets/art/README.md` lists all 125
 expected files, generated from the data (re-run `python3 tools/generate_art_checklist.py` after adding NPCs or
-dishes). Virtual screen is 640x360, scaled 2x on a 1280x720 window with nearest-neighbour filtering.
+dishes). The game is 4:3: an 800x600 virtual screen (window 800x600, F11 for full screen with black bars). Art is drawn on a
+400x300 pixel grid and shown at exactly 2x with nearest-neighbour filtering.
 Missing files show a coloured placeholder. Day/night tints and the rain veil are drawn by code over a single
 background per place, so you never need to draw those variants.
 

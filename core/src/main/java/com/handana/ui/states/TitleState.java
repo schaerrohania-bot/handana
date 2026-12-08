@@ -37,9 +37,9 @@ public class TitleState extends GameState {
     public void render() {
         begin();
         renderer.drawFullscreen(ArtCatalog.TITLE_BACKGROUND);
-        renderer.drawImage(ArtCatalog.TITLE_LOGO, 170, 170, 300, 130);
-        if ((int) (time * 2) % 2 == 0) renderer.drawText("Press any key / tap to play", 220, 120);
-        renderer.drawText("Esc: Quit", 20, 24);
+        renderer.drawImage(ArtCatalog.TITLE_LOGO, 250, 330, 300, 130);
+        if ((int) (time * 2) % 2 == 0) renderer.drawText("Press any key / tap to play", 290, 220);
+        renderer.drawText("Esc: Quit", 20, 30);
         end();
     }
 }

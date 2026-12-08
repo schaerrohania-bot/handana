@@ -257,7 +257,7 @@ class ScoringTest {
         NPC guest = data.getLocals().get(9);
         var in = input(plan, new Perfectionist(), List.of(guest), 1, Map.of(), 0, 0, 5);
         ScoreResult r = new ScoreCalculator().calculate(in);
-        assertEquals(15.0 * 1.2, r.getBreakdown().get("ProcessionScore"), 1e-9);
+        assertEquals(15.0 * 1.3, r.getBreakdown().get("ProcessionScore"), 1e-9);
         assertEquals(1.0, r.getBreakdown().get("LikesScore"), 1e-9); // not multiplied
     }
 

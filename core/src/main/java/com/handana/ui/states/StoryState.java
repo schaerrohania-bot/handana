@@ -26,7 +26,7 @@ public class StoryState extends GameState {
         DialogueBank bank = e.getData().getDialogue();
         panels.addAll(bank.getOpeningShared());
         panels.add(bank.getArchetypeOpening(e.getContext().getPlayer().getArchetype().getName()));
-        panels.addAll(bank.getArrival());
+        panels.addAll(bank.getArrival(e.getContext().getPlayer().getArchetype().getKey()));
     }
 
     @Override
@@ -46,17 +46,17 @@ public class StoryState extends GameState {
     public void render() {
         if (index >= panels.size()) return;
         begin();
-        renderer.drawImage(ArtCatalog.storyPanel(index + 1), 0, 120, SceneRenderer.WIDTH, 240);
-        renderer.drawBox(0, 0, SceneRenderer.WIDTH, 120, 0f, 0f, 0f, 0.75f);
+        renderer.drawFullscreen(ArtCatalog.storyPanel(index + 1));
+        renderer.drawBox(0, 0, SceneRenderer.WIDTH, 170, 0f, 0f, 0f, 0.75f);
         renderer.getAssets().font().setColor(1, 1, 1, 1);
         renderer.getAssets()
                 .font()
                 .draw(
                         renderer.getBatch(),
                         panels.get(index),
-                        20,
-                        105,
-                        SceneRenderer.WIDTH - 40,
+                        30,
+                        160,
+                        SceneRenderer.WIDTH - 60,
                         Align.left,
                         true);
         end();

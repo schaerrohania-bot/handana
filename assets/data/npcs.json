@@ -35,7 +35,8 @@
         "Fruit Salad"
       ],
       "allergy": null,
-      "greeting": "Malaki ka na... Okay lang ba ang nanay mo?"
+      "greeting": "Malaki ka na... Okay lang ba ang nanay mo?",
+      "location": "HOME"
     },
     {
       "id": 3,

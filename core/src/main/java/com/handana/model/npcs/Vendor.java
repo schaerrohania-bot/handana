@@ -2,6 +2,7 @@ package com.handana.model.npcs;
 
 import com.handana.annotations.Author;
 import com.handana.engine.time.Phase;
+import com.handana.model.places.Place;
 
 import java.util.EnumSet;
 
@@ -27,5 +28,14 @@ public class Vendor extends NPC {
 
     public Shop getShop() {
         return shop;
+    }
+
+    /** A vendor is at their own shop. The outsourced caterer (Tita Jo) is reached by phone. */
+    @Override
+    public boolean isFoundAt(Place place) {
+        if (shop == Shop.OUTSOURCED) {
+            return true;
+        }
+        return place instanceof com.handana.model.places.Shop here && here.getVendor() == this;
     }
 }

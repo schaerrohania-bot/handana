@@ -53,21 +53,21 @@ public class ArchetypeSelectState extends GameState {
         Map<String, Object> info = engine.getData().getDialogue().getArchetypeInfo(a.getName());
         begin();
         renderer.drawBox(0, 0, SceneRenderer.WIDTH, SceneRenderer.HEIGHT, 0.08f, 0.1f, 0.16f, 1f);
-        renderer.drawImage(ArtCatalog.archetype(a), 40, 90, 160, 200);
-        renderer.drawText("< " + a.getName() + " >", 230, 320);
-        renderer.drawText("Character: " + info.getOrDefault("character", "?"), 230, 290);
-        renderer.drawText("Starting AP: " + info.getOrDefault("startingAp", "?"), 230, 268);
-        renderer.drawText("Days: " + a.getTotalDays(), 230, 246);
-        float y = 214;
+        renderer.drawImage(ArtCatalog.archetype(a), 40, 200, 200, 260);
+        renderer.drawText("< " + a.getName() + " >", 270, 540);
+        renderer.drawText("Character: " + info.getOrDefault("character", "?"), 270, 505);
+        renderer.drawText("Starting AP: " + info.getOrDefault("startingAp", "?"), 270, 483);
+        renderer.drawText("Days: " + a.getTotalDays(), 270, 461);
+        float y = 425;
         for (Object pro : list(info.get("pros"))) {
-            renderer.drawText("+ " + pro, 230, y);
+            renderer.drawText("+ " + pro, 270, y);
             y -= 20;
         }
         for (Object con : list(info.get("cons"))) {
-            renderer.drawText("- " + con, 230, y);
+            renderer.drawText("- " + con, 270, y);
             y -= 20;
         }
-        renderer.drawText("Left/Right: browse    Enter: choose", 20, 24);
+        renderer.drawText("Left/Right: browse    Enter: choose", 20, 30);
         end();
     }
 

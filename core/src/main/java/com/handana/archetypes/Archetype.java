@@ -3,6 +3,7 @@ package com.handana.archetypes;
 import com.handana.annotations.Author;
 import com.handana.engine.contracts.Roller;
 import com.handana.engine.dice.NormalRoller;
+import com.handana.model.items.PriceCategory;
 
 /**
  * The player type. Decides daily AP, number of days, price and score multipliers, and which dice
@@ -30,6 +31,11 @@ public abstract class Archetype {
         return 1.0;
     }
 
+    /** Cost multiplier for one kind of purchase. Most archetypes pay the same for everything. */
+    public double getCostMultiplier(PriceCategory category) {
+        return getCostMultiplier();
+    }
+
     public double getScoreMultiplier() {
         return 1.0;
     }
@@ -39,6 +45,13 @@ public abstract class Archetype {
     }
 
     public boolean hasDailyFavor() {
+        return false;
+    }
+
+    /**
+     * Whether this archetype may reroll the quality of one tray each day (only the Perfectionist).
+     */
+    public boolean canRerollTrays() {
         return false;
     }
 

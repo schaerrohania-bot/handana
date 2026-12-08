@@ -15,11 +15,18 @@ class EndingsTest {
     private final EndingSelector selector = EndingSelector.standard();
 
     private static ScoreResult score(double total, int allergic, int ap, boolean lechon) {
+        // A normal game: the player did something that scores (church or invites).
+        return score(total, allergic, ap, lechon, false);
+    }
+
+    private static ScoreResult score(
+            double total, int allergic, int ap, boolean lechon, boolean didNothing) {
         return new ScoreResult.Builder()
                 .totalScore(total)
                 .allergicGuestsAffected(allergic)
                 .totalApSpent(ap)
                 .lechonOnly(lechon)
+                .didNothingThatScores(didNothing)
                 .build();
     }
 
@@ -40,14 +47,23 @@ class EndingsTest {
     @Test
     void secretEndingsReplaceNormalOnes() {
         assertEquals(EndingId.AMBULANCE_FIESTA, selector.select(score(95, 3, 10, false)));
-        assertEquals(EndingId.WALANG_FIESTA, selector.select(score(95, 0, 0, false)));
+        assertEquals(EndingId.WALANG_FIESTA, selector.select(score(95, 0, 0, false, true)));
         assertEquals(EndingId.LECHON_LANG, selector.select(score(95, 0, 10, true)));
         assertEquals(EndingId.BEST, selector.select(score(95, 2, 10, false)));
     }
 
     @Test
+    void walangFiestaNeedsZeroApAndNothingThatScores() {
+        // 0 AP but the church was contacted (or someone invited): no secret ending, normal one
+        // instead.
+        assertEquals(EndingId.BEST, selector.select(score(95, 0, 0, false, false)));
+        // did nothing that scores but spent AP: also no secret ending.
+        assertEquals(EndingId.BAD, selector.select(score(5, 0, 3, false, true)));
+    }
+
+    @Test
     void whenSeveralTriggerTheFirstInTheTableWins() {
         assertEquals(EndingId.AMBULANCE_FIESTA, selector.select(score(10, 4, 0, true)));
-        assertEquals(EndingId.WALANG_FIESTA, selector.select(score(10, 0, 0, true)));
+        assertEquals(EndingId.WALANG_FIESTA, selector.select(score(10, 0, 0, true, true)));
     }
 }

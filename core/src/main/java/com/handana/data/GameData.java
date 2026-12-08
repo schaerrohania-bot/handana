@@ -3,6 +3,7 @@ package com.handana.data;
 import com.handana.annotations.Author;
 import com.handana.data.content.DialogueBank;
 import com.handana.data.content.EndingInfo;
+import com.handana.data.content.EndingTexts;
 import com.handana.events.base.DailyEvent;
 import com.handana.events.base.GuaranteedEvent;
 import com.handana.model.items.Decoration;
@@ -41,6 +42,7 @@ public class GameData implements FiestaPlan.Catalog {
     private final int dailyEventChancePercent;
     private final DialogueBank dialogue;
     private final List<EndingInfo> endingRanges;
+    private final EndingTexts endingTexts;
 
     public GameData(
             List<Dish> dishes,
@@ -56,7 +58,8 @@ public class GameData implements FiestaPlan.Catalog {
             List<DailyEvent> dailyEvents,
             int dailyEventChancePercent,
             DialogueBank dialogue,
-            List<EndingInfo> endingRanges) {
+            List<EndingInfo> endingRanges,
+            EndingTexts endingTexts) {
         this.dishes = List.copyOf(dishes);
         this.decorations = List.copyOf(decorations);
         this.talents = List.copyOf(talents);
@@ -71,6 +74,7 @@ public class GameData implements FiestaPlan.Catalog {
         this.dailyEventChancePercent = dailyEventChancePercent;
         this.dialogue = dialogue;
         this.endingRanges = List.copyOf(endingRanges);
+        this.endingTexts = endingTexts;
     }
 
     public List<Dish> getDishes() {
@@ -127,6 +131,11 @@ public class GameData implements FiestaPlan.Catalog {
 
     public List<EndingInfo> getEndingRanges() {
         return endingRanges;
+    }
+
+    /** Shared and archetype-specific ending text. */
+    public EndingTexts getEndingTexts() {
+        return endingTexts;
     }
 
     /** Everything a shop with this source code ("GS", "PB", "D1", "D2") sells. */

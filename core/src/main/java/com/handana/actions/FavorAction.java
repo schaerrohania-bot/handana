@@ -25,7 +25,7 @@ public class FavorAction extends CommandAction {
     /** The price of the item being fetched. */
     @Override
     public int apCost(GameContext context) {
-        return context.getPriceCalculator().calculate(request.requestedItem().getBaseCost());
+        return context.getPriceCalculator().calculate(request.requestedItem());
     }
 
     /** Completes the favor and gives the story bonus (not for People Pleaser). */

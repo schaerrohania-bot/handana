@@ -58,9 +58,9 @@ public class NameEntryState extends GameState {
         String cursor = ((int) (time * 2) % 2 == 0) ? "_" : " ";
         begin();
         renderer.drawBox(0, 0, SceneRenderer.WIDTH, SceneRenderer.HEIGHT, 0.08f, 0.1f, 0.16f, 1f);
-        renderer.drawText("Enter your name", 240, 240);
-        renderer.drawText(typed + cursor, 240, 200);
-        renderer.drawText("Letters and spaces only (max 12). Enter: confirm", 150, 40);
+        renderer.drawText("Enter your name", 300, 340);
+        renderer.drawText(typed + cursor, 300, 300);
+        renderer.drawText("Letters and spaces only (max 12). Enter: confirm", 190, 60);
         end();
     }
 

@@ -52,6 +52,7 @@ public class GameContext implements Savable {
     private double eventScale = 1.0;
     private boolean talentCancelRisk;
     private boolean sleepRequested;
+    private boolean trayRerollUsed;
     private FavorGenerator.FavorRequest pendingFavor;
 
     public GameContext(
@@ -255,8 +256,16 @@ public class GameContext implements Savable {
         this.sleepRequested = requested;
     }
 
-    // ---- saving
-    // ----------------------------------------------------------------------------------------
+    /** True once the Perfectionist has used today's tray reroll. */
+    public boolean isTrayRerollUsed() {
+        return trayRerollUsed;
+    }
+
+    public void setTrayRerollUsed(boolean used) {
+        this.trayRerollUsed = used;
+    }
+
+    // ---- saving ----
     // TODO(save-v2): today's pending favor is not saved; a mandatory favor is dropped if you load
     // mid-day.
     @Override
@@ -266,6 +275,7 @@ public class GameContext implements Savable {
         o.addProperty("missedFavors", missedFavors);
         o.addProperty("totalApSpent", totalApSpent);
         o.addProperty("talentCancelRisk", talentCancelRisk);
+        o.addProperty("trayRerollUsed", trayRerollUsed);
         o.addProperty("place", currentPlace.getId());
         return GSON.toJson(o);
     }
@@ -277,6 +287,8 @@ public class GameContext implements Savable {
         missedFavors = o.get("missedFavors").getAsInt();
         totalApSpent = o.get("totalApSpent").getAsInt();
         talentCancelRisk = o.get("talentCancelRisk").getAsBoolean();
+        // Older saves have no reroll flag: treat that as "not used".
+        trayRerollUsed = o.has("trayRerollUsed") && o.get("trayRerollUsed").getAsBoolean();
         String placeId = o.get("place").getAsString();
         currentPlace =
                 world.getAllPlaces().stream()
@@ -286,5 +298,29 @@ public class GameContext implements Savable {
                                 () ->
                                         new IllegalArgumentException(
                                                 "Unknown place in save: " + placeId));
+    }
+
+    /**
+     * The people you can talk to right now: townspeople at the Plaza, the priest at the Church, the
+     * vendor in a shop, and only if they are around in the current part of the day.
+     * TODO(local-artists): local artists are not offered yet.
+     */
+    public List<NPC> getNpcsHere() {
+        Phase phase = scheduler.getCurrentPhase(player);
+        List<NPC> candidates = new ArrayList<>(data.getLocals());
+        candidates.add(data.getPriest());
+        // The outsourced caterer (Tita Jo) is only reached by phone, so she is never "here".
+        for (var vendor : data.getVendors()) {
+            if (vendor.getShop() != com.handana.model.npcs.Vendor.Shop.OUTSOURCED) {
+                candidates.add(vendor);
+            }
+        }
+        List<NPC> here = new ArrayList<>();
+        for (NPC npc : candidates) {
+            if (npc.isFoundAt(currentPlace) && npc.isAvailable(phase)) {
+                here.add(npc);
+            }
+        }
+        return here;
     }
 }

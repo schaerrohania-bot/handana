@@ -46,8 +46,8 @@ public class FiestaState extends GameState {
         if (scene >= SCENES.length) return;
         begin();
         renderer.drawBox(0, 0, SceneRenderer.WIDTH, SceneRenderer.HEIGHT, 0.12f, 0.1f, 0.08f, 1f);
-        renderer.drawText("Fiesta day  (" + (scene + 1) + "/" + SCENES.length + ")", 20, 330);
-        renderer.drawText(SCENES[scene], 20, 280);
+        renderer.drawText("Fiesta day  (" + (scene + 1) + "/" + SCENES.length + ")", 20, 560);
+        renderer.drawText(SCENES[scene], 20, 500);
         end();
     }
 }

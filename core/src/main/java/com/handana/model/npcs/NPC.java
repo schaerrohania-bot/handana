@@ -3,6 +3,7 @@ package com.handana.model.npcs;
 import com.handana.annotations.Author;
 import com.handana.engine.contracts.Schedulable;
 import com.handana.engine.time.Phase;
+import com.handana.model.places.Place;
 import com.handana.util.Slug;
 
 import java.util.EnumSet;
@@ -65,5 +66,13 @@ public abstract class NPC implements Schedulable {
 
     public PreferenceProfile getPreferences() {
         return preferences;
+    }
+
+    /**
+     * Where this person can be talked to. By default anywhere, because they are reached by phone
+     * (non-locals, celebrities). Locals, the priest and vendors override this.
+     */
+    public boolean isFoundAt(Place place) {
+        return true;
     }
 }

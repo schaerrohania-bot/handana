@@ -17,31 +17,44 @@ public class DialogueBank {
     private final List<String> openingShared;
     private final Map<String, String> archetypeOpening;
     private final List<String> arrival;
+    private final List<String> arrivalIdgaf;
     private final Map<String, List<String>> askTemplates;
     private final Map<String, Map<String, Object>> archetypeInfo;
+    private final String phoneInvite;
 
     public DialogueBank(
             List<String> openingShared,
             Map<String, String> archetypeOpening,
             List<String> arrival,
+            List<String> arrivalIdgaf,
             Map<String, List<String>> askTemplates,
-            Map<String, Map<String, Object>> archetypeInfo) {
+            Map<String, Map<String, Object>> archetypeInfo,
+            String phoneInvite) {
         this.openingShared = List.copyOf(openingShared);
         this.archetypeOpening = Map.copyOf(archetypeOpening);
         this.arrival = List.copyOf(arrival);
+        this.arrivalIdgaf = List.copyOf(arrivalIdgaf);
         this.askTemplates = Map.copyOf(askTemplates);
         this.archetypeInfo = Map.copyOf(archetypeInfo);
+        this.phoneInvite = phoneInvite;
     }
 
     public static DialogueBank empty() {
-        return new DialogueBank(List.of(), Map.of(), List.of(), Map.of(), Map.of());
+        return new DialogueBank(List.of(), Map.of(), List.of(), List.of(), Map.of(), Map.of(), "");
     }
 
     public List<String> getOpeningShared() {
         return openingShared;
     }
 
-    public List<String> getArrival() {
+    /**
+     * The Day 1 arrival panels. IDGAF cannot understand people, so his plaza introduction has a
+     * different line (falls back to the normal panels if the data has no IDGAF version).
+     */
+    public List<String> getArrival(String archetypeKey) {
+        if ("IDGAF".equals(archetypeKey) && !arrivalIdgaf.isEmpty()) {
+            return arrivalIdgaf;
+        }
         return arrival;
     }
 
@@ -107,5 +120,10 @@ public class DialogueBank {
     private static String pick(List<String> options, Roller roller, String fallback) {
         if (options.isEmpty()) return fallback;
         return options.get(roller.roll(options.size()) - 1);
+    }
+
+    /** The one general message sent when you invite someone by phone. */
+    public String getPhoneInvite() {
+        return phoneInvite;
     }
 }

@@ -6,6 +6,7 @@ import com.handana.endings.EndingId;
 import com.handana.model.items.Item;
 import com.handana.model.npcs.NPC;
 import com.handana.model.places.Place;
+import com.handana.util.Slug;
 
 import java.util.Locale;
 
@@ -20,6 +21,14 @@ public final class ArtCatalog {
     public static final String TITLE_LOGO = "art/ui/title_logo.png";
     public static final String PIXEL_FONT = "art/fonts/pixel.fnt";
 
+    /** Stretchable frames (9-patch). Cut from the Sprout Lands UI pack, see art/CREDITS.md. */
+    public static final String UI_WINDOW = "art/ui/window.png";
+
+    public static final String UI_BUTTON = "art/ui/button.png";
+    public static final String UI_BUTTON_HOVER = "art/ui/button_hover.png";
+    public static final String UI_BUTTON_PRESSED = "art/ui/button_pressed.png";
+    public static final String UI_SLOT = "art/ui/slot.png";
+
     private ArtCatalog() {}
 
     /** One background per place (the three tints are drawn on top in code). */
@@ -29,6 +38,11 @@ public final class ArtCatalog {
 
     public static String npcPortrait(NPC npc) {
         return "art/npcs/" + npc.getId() + ".png";
+    }
+
+    /** Icon for something named in a like/dislike list ("Puto", "Karaoke", "Local Artist"...). */
+    public static String itemByName(String name) {
+        return "art/items/" + Slug.of(name) + ".png";
     }
 
     public static String item(Item item) {

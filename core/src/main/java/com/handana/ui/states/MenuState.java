@@ -41,7 +41,7 @@ public class MenuState extends GameState {
         begin();
         renderer.drawFullscreen(ArtCatalog.TITLE_BACKGROUND);
         for (int i = 0; i < OPTIONS.length; i++) {
-            renderer.drawText((i == selected ? "> " : "  ") + OPTIONS[i], 280, 200 - i * 30);
+            renderer.drawText((i == selected ? "> " : "  ") + OPTIONS[i], 350, 330 - i * 40);
         }
         end();
     }

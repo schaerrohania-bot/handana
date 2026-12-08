@@ -53,6 +53,8 @@ class EngineFlowTest {
                 e.executeAction(new MoveAction(w.getPlaza()));
                 e.executeAction(new MoveAction(w.getChurch()));
                 e.executeAction(new ContactChurchAction());
+                e.executeAction(new MoveAction(w.getPlaza()));
+                e.executeAction(new MoveAction(w.getHome()));
             }
             e.executeAction(new SleepAction());
             assertTrue(e.isDayOver());
@@ -61,11 +63,21 @@ class EngineFlowTest {
         }
         assertEquals(7, days);
         ScoreResult r = e.resolveFiesta();
-        assertEquals(
-                "WALANG_FIESTA",
-                r.getEndingId(),
-                "contacting the church is free, so 0 AP was spent");
-        assertTrue(e.getEndingTracker().getUnlockedEndings().contains("WALANG_FIESTA"));
+        // 0 AP was spent, but contacting the church counts as doing something: no Walang Fiesta.
+        assertEquals("BAD", r.getEndingId());
+        assertTrue(e.getEndingTracker().getUnlockedEndings().contains("BAD"));
+    }
+
+    @Test
+    void aWeekOfDoingNothingGivesWalangFiesta() throws Exception {
+        GameEngine e = new GameEngine(TestData.get());
+        e.getContext().useRoller(QUIET);
+        while (!e.isFiestaDay()) {
+            e.beginDay();
+            e.executeAction(new SleepAction());
+            e.endDay();
+        }
+        assertEquals("WALANG_FIESTA", e.resolveFiesta().getEndingId());
     }
 
     @Test
@@ -155,6 +167,8 @@ class EngineFlowTest {
         GameEngine e = new GameEngine(TestData.get());
         e.getContext().useRoller(QUIET);
         e.beginDay();
+        e.executeAction(
+                new MoveAction(e.getContext().getWorld().getPlaza())); // locals are at the Plaza
         var tomas = TestData.get().getLocals().get(0);
         int ap = e.getContext().getPlayer().getAp();
         String line = e.getContext().getData().getLocals().get(0).getGreeting();

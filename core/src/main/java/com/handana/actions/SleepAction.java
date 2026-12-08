@@ -6,9 +6,10 @@ import com.handana.engine.core.GameContext;
 /** Ends the day early. Unused AP is lost. The engine moves to the next day. */
 @Author(name = "TBD", date = "2026-12-01")
 public class SleepAction extends CommandAction {
+    /** Sleeping only happens at Home. */
     @Override
     public boolean canDo(GameContext context) {
-        return true;
+        return context.getCurrentPlace() instanceof com.handana.model.places.Home;
     }
 
     @Override

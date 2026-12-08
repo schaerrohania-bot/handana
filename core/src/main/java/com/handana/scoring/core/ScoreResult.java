@@ -15,6 +15,7 @@ public final class ScoreResult {
     private final int allergicGuestsAffected;
     private final int totalApSpent;
     private final boolean lechonOnly;
+    private final boolean didNothingThatScores;
 
     private ScoreResult(Builder b) {
         this.breakdown = Collections.unmodifiableMap(new LinkedHashMap<>(b.breakdown));
@@ -23,6 +24,7 @@ public final class ScoreResult {
         this.allergicGuestsAffected = b.allergicGuestsAffected;
         this.totalApSpent = b.totalApSpent;
         this.lechonOnly = b.lechonOnly;
+        this.didNothingThatScores = b.didNothingThatScores;
     }
 
     public Map<String, Double> getBreakdown() {
@@ -50,6 +52,13 @@ public final class ScoreResult {
         return lechonOnly;
     }
 
+    /**
+     * True if the church was never contacted and nobody was invited (nothing that earns points).
+     */
+    public boolean didNothingThatScores() {
+        return didNothingThatScores;
+    }
+
     /** A builder pre-filled with this result, for adding the ending without mutating anything. */
     public Builder toBuilder() {
         Builder b = new Builder();
@@ -58,7 +67,8 @@ public final class ScoreResult {
                 .endingId(endingId)
                 .allergicGuestsAffected(allergicGuestsAffected)
                 .totalApSpent(totalApSpent)
-                .lechonOnly(lechonOnly);
+                .lechonOnly(lechonOnly)
+                .didNothingThatScores(didNothingThatScores);
     }
 
     public static class Builder {
@@ -68,6 +78,7 @@ public final class ScoreResult {
         private int allergicGuestsAffected;
         private int totalApSpent;
         private boolean lechonOnly;
+        private boolean didNothingThatScores;
 
         public Builder addEntry(String label, double points) {
             breakdown.put(label, points);
@@ -96,6 +107,11 @@ public final class ScoreResult {
 
         public Builder lechonOnly(boolean v) {
             this.lechonOnly = v;
+            return this;
+        }
+
+        public Builder didNothingThatScores(boolean v) {
+            this.didNothingThatScores = v;
             return this;
         }
 

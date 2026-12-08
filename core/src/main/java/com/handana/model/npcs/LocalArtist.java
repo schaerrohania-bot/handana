@@ -2,6 +2,8 @@ package com.handana.model.npcs;
 
 import com.handana.annotations.Author;
 import com.handana.engine.time.Phase;
+import com.handana.model.places.Place;
+import com.handana.model.places.Plaza;
 
 import java.util.Set;
 
@@ -15,5 +17,14 @@ public class LocalArtist extends NPC {
             String greeting,
             PreferenceProfile prefs) {
         super(name, ageGroup, phases, greeting, prefs);
+    }
+
+    /**
+     * Local artists can be seen at the Plaza. TODO(local-artists): no other local-artist features
+     * yet.
+     */
+    @Override
+    public boolean isFoundAt(Place place) {
+        return place instanceof Plaza;
     }
 }

@@ -1,8 +1,9 @@
 package com.handana.archetypes;
 
 import com.handana.annotations.Author;
+import com.handana.model.items.PriceCategory;
 
-/** Julio: 1.2x score, but every action costs 2x AP. */
+/** Julio: 1.3x score, but food and decorations cost 2x AP (booked talent costs the normal AP). */
 @Author(name = "TBD", date = "2026-12-01")
 public class Perfectionist extends Archetype {
     @Override
@@ -21,12 +22,22 @@ public class Perfectionist extends Archetype {
     }
 
     @Override
+    public boolean canRerollTrays() {
+        return true;
+    }
+
+    @Override
     public double getCostMultiplier() {
         return 2.0;
     }
 
     @Override
+    public double getCostMultiplier(PriceCategory category) {
+        return category == PriceCategory.TALENT ? 1.0 : getCostMultiplier();
+    }
+
+    @Override
     public double getScoreMultiplier() {
-        return 1.2;
+        return 1.3;
     }
 }

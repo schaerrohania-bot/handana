@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.NinePatch;
 import com.handana.annotations.Author;
 
 import java.util.HashMap;
@@ -20,6 +21,7 @@ import java.util.Map;
 public class GameAssets {
     private final AssetManager manager = new AssetManager();
     private final Map<String, Texture> placeholders = new HashMap<>();
+    private final Map<String, NinePatch> patches = new HashMap<>();
     private Texture whitePixel;
     private BitmapFont font;
 
@@ -35,6 +37,23 @@ public class GameAssets {
             return manager.get(path, Texture.class);
         }
         return placeholders.computeIfAbsent(path, GameAssets::makePlaceholder);
+    }
+
+    /**
+     * A stretchable frame from a small picture, drawn at 2x like all the art. Returns null if the
+     * picture does not exist, so the caller can draw a plain box instead.
+     */
+    public NinePatch ninePatch(String path, int inset) {
+        if (isPlaceholder(path)) {
+            return null;
+        }
+        return patches.computeIfAbsent(
+                path,
+                p -> {
+                    NinePatch patch = new NinePatch(texture(p), inset, inset, inset, inset);
+                    patch.scale(2f, 2f);
+                    return patch;
+                });
     }
 
     public boolean isPlaceholder(String path) {

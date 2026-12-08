@@ -39,7 +39,7 @@ public class BuyAction extends CommandAction {
     /** Price after archetype and event changes. */
     @Override
     public int apCost(GameContext context) {
-        return context.getPriceCalculator().calculate(item.getBaseCost());
+        return context.getPriceCalculator().calculate(item);
     }
 
     /** Refuses if the shop is closed right now (before any AP is spent). */

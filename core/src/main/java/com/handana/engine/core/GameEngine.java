@@ -86,6 +86,7 @@ public final class GameEngine {
         context.getWorld().startNewDay();
         context.getPriceCalculator().clearDaily();
         context.setSleepRequested(false);
+        context.setTrayRerollUsed(false);
         context.clearPendingFavor();
         int ap = context.getScheduler().startDay(player, context.getRoller());
 

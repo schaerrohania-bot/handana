@@ -2,6 +2,7 @@ package com.handana.ui.app;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.handana.annotations.Author;
@@ -40,7 +41,10 @@ public class HandanaGame extends ApplicationAdapter {
 
     @Override
     public void render() {
-        ScreenUtils.clear(0f, 0f, 0f, 1f);
+        if (Gdx.input.isKeyJustPressed(Input.Keys.F11)) {
+            toggleFullscreen();
+        }
+        ScreenUtils.clear(0f, 0f, 0f, 1f); // black: these are the bars around the 4:3 picture
         viewport.apply();
         GameState state = currentState; // a state may replace itself during handleInput
         state.handleInput();
@@ -62,5 +66,14 @@ public class HandanaGame extends ApplicationAdapter {
         if (currentState != null) currentState.dispose();
         renderer.dispose();
         assets.dispose();
+    }
+
+    /** F11: full screen keeps the 4:3 picture and fills the rest with black bars. */
+    private void toggleFullscreen() {
+        if (Gdx.graphics.isFullscreen()) {
+            Gdx.graphics.setWindowedMode((int) SceneRenderer.WIDTH, (int) SceneRenderer.HEIGHT);
+        } else {
+            Gdx.graphics.setFullscreenMode(Gdx.graphics.getDisplayMode());
+        }
     }
 }

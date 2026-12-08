@@ -29,21 +29,162 @@
       "summary": "The town talks about it for years."
     }
   ],
+  "sharedTexts": {
+    "BAD": "Pagtaas ng araw ng Linggo, handa na ang fiesta. Nakalaan na ang lahat, ang pagkain at ang dekorasyon. Pero…maraming hindi tama, mali ang pagkain at kulang ang dekorasyon dahil sa dami ng aberya sa pag-aayos. Nadismaya at nalungkot ang mga pumunta sa piyesta!",
+    "MEH": "Pagtaas ng araw ng Linggo, handa na ang fiesta. Nakalaan na ang lahat, ang pagkain at dekorasyon. Medyo simple lang ang dekorasyon at nagkaroon ng aberya sa pag-aayos, pero naraos naman ang selebrasyon. Umuwing busog ang mga bisita kahit wala masyadong bago o kakaibang nangyari.",
+    "GOOD": "Pagtaas ng araw ng Linggo, handa na ang fiesta. Nakalaan na ang lahat, ang pagkain at dekorasyon. Masarap ang pagkain, makulay ang paligid, at naengganyo ang lahat sa artista na nag-tanghal. Masaya ang salu-salo at kwentuhan ng mga dumalo sa piyesta!",
+    "BEST": "Pagtaas ng araw ng Linggo, handa na ang fiesta. Nakalaan na ang lahat, ang pagkain at dekorasyon. Sobrang bongga ng plaza, nakahanda ang masasarap na pagkain, at makulay ang mga dekorasyon. Wala nang mas aayos pa sa paghahanda sa selebrasyong ito. Buhay na buhay ang musika at saya. Hindi malilimutan ng buong bayan ang kasiyahang ito—ito na ang pinakamasayang piyesta sa kasaysayan ng bayan!"
+  },
   "secretEndings": [
     {
       "id": "Ambulance Fiesta",
       "priority": 1,
-      "trigger": "An allergen is served to 3 or more allergic guests."
+      "trigger": "An allergen is served to 3 or more allergic guests.",
+      "text": "Sa gitna ng saya, may biglang sumigaw. Maraming hindi makahinga. Dumating ang ambulansya, at doon natapos ang piyesta. Hindi malilimutan ng baranggay ang araw na iyon… pero hindi sa magandang paraan."
     },
     {
       "id": "Walang Fiesta",
       "priority": 2,
-      "trigger": "The player spends 0 AP all week."
+      "trigger": "The player spends 0 AP all week.",
+      "text": "Dumating ang Linggo. Walang pagkain, walang dekorasyon, walang tao. Tanging ang kampana ang naririnig sa plaza. Sa susunod na taon, may ibang nagplano ng fiesta."
     },
     {
       "id": "Lechon Lang",
       "priority": 3,
-      "trigger": "Lechon is the only dish served."
+      "trigger": "Lechon is the only dish served.",
+      "text": "Isang lechon, isang libong tanong: 'Nasaan ang iba pang ulam?' Walang nagreklamo, masarap ang lechon. Pero sa susunod, mas mabuting may kasama."
+    }
+  ],
+  "BaseGuy": [
+    {
+      "id": "BAD",
+      "title": "[BAD] Fiesta",
+      "dialogue": "Hala ang dami kong mali. Pasensiya na sa lahat ng mga dumalo. Mukhang mapagagalitan ako ni mama nito."
+    },
+    {
+      "id": "MEH",
+      "title": "[MEH] Fiesta",
+      "dialogue": "Nairaos naman yung piyesta. Kaso parang may kulang pa rin."
+    },
+    {
+      "id": "GOOD",
+      "title": "[GOOD] Fiesta",
+      "dialogue": "Buti naman at maayos ang naging pagdiriwang na ito! Masaya ang lahat ng mga tao kaya masaya rin ako."
+    },
+    {
+      "id": "BEST",
+      "title": "[BEST] Fiesta",
+      "dialogue": "Pinaguusapan hanggang sa kabilang baranggay ang piyestang inihanda ko. Grabe! Sobrang saya at ganda, mukhang magiging blueprint na ito sa mga susunod na pagdiriwang."
+    }
+  ],
+  "Procrastinator": [
+    {
+      "id": "BAD",
+      "title": "[BAD] Fiesta",
+      "dialogue": "Dapat pala hindi ko pinagbilin hanggang sa huling minuto yung mga kailangan gawin, nagkagulo gulo tuloy lahat. Nadismaya lahat ng tao, pagagalitan ako ni mama nito."
+    },
+    {
+      "id": "MEH",
+      "title": "[MEH] Fiesta",
+      "dialogue": "Phew. Nairaos naman yung pagdiriwang kaso…ang daming kulang. Sana ginawa ko kaagad para hindi ako nahirapan."
+    },
+    {
+      "id": "GOOD",
+      "title": "[GOOD] Fiesta",
+      "dialogue": "Hala kinaya ko yun! Ayos naman, mukhang masaya naman yung mga dumalo at busog silang lahat. Grabe talaga nagagawa ng tao na under pressure."
+    },
+    {
+      "id": "BEST",
+      "title": "[BEST] Fiesta",
+      "dialogue": "Grabe! Ako na talaga to. Buti naman nasiyahan sila sa mga nangyari, busog ang lahat tapos ang gara pa ng mga dekorasyon. Magiging trendsetter na talaga ako nito."
+    }
+  ],
+  "Perfectionist": [
+    {
+      "id": "BAD",
+      "title": "[BAD] Fiesta",
+      "dialogue": "Ginawa ko naman lahat ng makakaya ko, kaso kulang pa rin. Dapat pala nagplano pa ako nang mas maayos. Di tuloy nasiyahan ang mga tao sa inihanda ko."
+    },
+    {
+      "id": "MEH",
+      "title": "[MEH] Fiesta",
+      "dialogue": "Nairaos naman ang handaan kaso parang may kulang pa rin. Dapat pala nagplano pa ako nang mas maayos. Ang sakit sa pride ko na ganito lang ang naihanda ko para sa mga dumalo."
+    },
+    {
+      "id": "GOOD",
+      "title": "[GOOD] Fiesta",
+      "dialogue": "Buti naman at naitawid ko nang maayos ang piyesta na ito. Masaya ang mga tao. Kaso ramdam ko na kaya ko pang mas pagandahin ang piyesta na to. Pero dahil masaya ang mga tao, masaya na rin ako."
+    },
+    {
+      "id": "BEST",
+      "title": "[BEST] Fiesta",
+      "dialogue": "Ito na ata ang pinakamagandang piyesta sa kasaysayan ng bayan na ito. Perfect! Busog ang lahat, masaya silang nag-uusap, at nakikihalubilo sa isa't isa. Talaga namang ito ay perpekto sa lahat ng aspeto."
+    }
+  ],
+  "Efficient": [
+    {
+      "id": "BAD",
+      "title": "[BAD] Fiesta",
+      "dialogue": "Ginawa ko lang kung anong abot ng makakaya ko, at sa makakaya ng budget ko. Mukhang hindi umabot sa magandang standard ang mga plano ko para sa handaan na ito. Mukhang mapagagalitan ako ng mama ko nito."
+    },
+    {
+      "id": "MEH",
+      "title": "[MEH] Fiesta",
+      "dialogue": "Nairaos naman ang handaan, di man ganoon kaganda, mabuti nang tama lang ang lahat. Magagawan ko pa sana ng mas maganda kung nakapag plano lang ako ng maayos."
+    },
+    {
+      "id": "GOOD",
+      "title": "[GOOD] Fiesta",
+      "dialogue": "Mukhang epektibo ang mga desisyon ko at natuwa ang mga dumalo sa piyesta. Maayos ko namang naorganisa ang kaganapan sa pinaka mahusay o tipid na pamamaraan."
+    },
+    {
+      "id": "BEST",
+      "title": "[BEST] Fiesta",
+      "dialogue": "Grabe! Maayos kong nagamit ang lahat ng mga mapagkukunan, masaya at busog ang mga tao. Talaga namang pagpapaplano nang maayos ang dahilan kung bakit naging matagumpay ang pagdiriwang na ito."
+    }
+  ],
+  "People Pleaser": [
+    {
+      "id": "BAD",
+      "title": "[BAD] Fiesta",
+      "dialogue": "Hala hindi masaya ang mga tao sa mga inihanda ko, grabe sobrang sama ng pakiramdam ko. Dapat pala ay mas inayos ko pa ang pag organisa para sa piyesta na ito."
+    },
+    {
+      "id": "MEH",
+      "title": "[MEH] Fiesta",
+      "dialogue": "Mukhang ayos naman ang reaksyon ng mga tao kaso parang may kulang talaga, sana ay mas inayos ko pa ang pag hahanda para sa piyesta na ito. Mukhang malilimutan lang din ito ng mga tao."
+    },
+    {
+      "id": "GOOD",
+      "title": "[GOOD] Fiesta",
+      "dialogue": "Masaya ang mga tao sa mga kaganapan ngayon piyesta, mukhang tama ang mga naging pagpaplano at paghahanda ko!"
+    },
+    {
+      "id": "BEST",
+      "title": "[BEST] Fiesta",
+      "dialogue": "Sobrang saya ko dahil sobrang saya ng mga taong dumalo sa piyesta! Naging makulay ang araw na ito, paniguradong masaya si mama at ang mga ka-barrio namin!"
+    }
+  ],
+  "IDGAF": [
+    {
+      "id": "BAD",
+      "title": "[BAD] Fiesta",
+      "dialogue": "Awit."
+    },
+    {
+      "id": "MEH",
+      "title": "[MEH] Fiesta",
+      "dialogue": "Ay."
+    },
+    {
+      "id": "GOOD",
+      "title": "[GOOD] Fiesta",
+      "dialogue": "Nice one."
+    },
+    {
+      "id": "BEST",
+      "title": "[BEST] Fiesta",
+      "dialogue": "Paldo."
     }
   ]
 }

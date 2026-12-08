@@ -65,10 +65,16 @@ public class ScoreCalculator {
                         && input.plan().getTrays().stream()
                                 .allMatch(t -> t.getDish().isCrowdFavorite());
 
+        // Contacting the church or inviting guests is free but earns points, so it counts as doing
+        // something.
+        boolean didNothing =
+                !input.plan().isChurchContacted() && input.plan().getInvitedGuests().isEmpty();
+
         return builder.totalScore(Math.round(Math.max(0.0, Math.min(100.0, sum))))
                 .allergicGuestsAffected((int) input.allergicGuests())
                 .totalApSpent(input.totalApSpent())
                 .lechonOnly(lechonOnly)
+                .didNothingThatScores(didNothing)
                 .build();
     }
 }

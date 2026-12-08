@@ -13,8 +13,9 @@ public final class Lwjgl3Launcher {
         config.setTitle("Handana");
         config.useVsync(true);
         config.setForegroundFPS(60);
-        // 16:9, an exact 2x of the 640x360 virtual resolution so pixel art stays sharp.
-        config.setWindowedMode(1280, 720);
+        // 4:3, the shape of the game (800x600; the art is 400x300 at an exact 2x).
+        // F11 toggles full screen; black bars keep the picture 4:3.
+        config.setWindowedMode(800, 600);
         // TODO(icon): config.setWindowIcon("art/ui/icon_128.png") once the icon exists.
         new Lwjgl3Application(new HandanaGame(), config);
     }

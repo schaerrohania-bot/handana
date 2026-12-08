@@ -23,28 +23,32 @@ def main():
            "Drop a PNG with the exact name into the folder and the game uses it automatically. "
            "**Nothing in the code needs to change.** Until a file exists, the game draws a coloured placeholder, "
            "so the whole game is playable with zero art.\n",
-           "- Virtual screen: **640 x 360** (the window is an exact 2x = 1280x720). Draw backgrounds at 640x360.",
+           "- The game is **4:3**. Virtual screen **800 x 600**; the art is drawn on a **400 x 300** pixel grid and shown at exactly 2x "
+           "(a 1600x1200 PNG, 4x, also works: it is scaled down by exactly 2). Full screen (F11) keeps 4:3 with black bars.",
            "- PNG, with transparency where needed. Textures use *nearest-neighbour* filtering, so pixel art stays crisp.",
            "- Portraits and icons are scaled by code; draw them at clean multiples (e.g. 64x64 portraits, 32x32 icons).",
            "- Names come from the game data: adding an NPC or dish to the JSON adds a new expected file here "
            "(re-run `tools/generate_art_checklist.py`).",
            "- **Tints are not art**: warm morning, bright noon, dark-blue night and the rain veil are drawn by code "
            "over ONE background per place.",
+           "- UI frames (`ui/window`, `button*`, `slot`) come from the Sprout Lands pack: see `art/CREDITS.md` for the licence limits.",
            "- Optional pixel font: `art/fonts/pixel.fnt` (+ its png). If missing, libGDX's default font is used.\n"]
 
     def section(title, folder, names, note):
         out.append(f"\n## {title}  (`art/{folder}/`, {note})\n")
-        out.extend(f"- [ ] `{n}.png`" for n in names)
+        for n in names:
+            done = (ROOT / "assets" / "art" / folder / f"{n}.png").exists()
+            out.append(f"- [{'x' if done else ' '}] `{n}.png`")
 
-    section("UI", "ui", ["title_background", "title_logo", "icon_128"], "background 640x360, logo about 300x130")
+    section("UI", "ui", ["title_background", "title_logo", "icon_128"], "background 800x600, logo about 300x130")
     section("Place backgrounds", "places",
-            ["home", "town_plaza", "church", "grocery_store", "public_market", "deco_store_1", "deco_store_2"], "640x360")
+            ["home", "town_plaza", "church", "grocery_store", "public_market", "deco_store_1", "deco_store_2"], "800x600, or 400x300 native pixel art")
     section("Story panels", "story", [f"panel_{i}" for i in range(1, 7)],
-            "640x240; 1-3 shared, 4 = archetype panel, 5-6 = Day 1 arrival")
+            "800x600 full screen (a text box covers the bottom 170px); 1-3 shared, 4 = archetype panel, 5-6 = Day 1 arrival")
     section("Archetypes", "archetypes",
             ["base_guy", "procrastinator", "perfectionist", "efficient", "people_pleaser", "idgaf"], "sprite about 80x100")
     section("Endings", "endings",
-            ["ambulance_fiesta", "walang_fiesta", "lechon_lang", "best", "good", "meh", "bad"], "640x360")
+            ["ambulance_fiesta", "walang_fiesta", "lechon_lang", "best", "good", "meh", "bad"], "800x600")
     section("Local NPC portraits", "npcs", [slug(n["name"]) for n in npcs["locals"]], "64x64")
     section("Non-local NPC portraits", "npcs", [slug(n["name"]) for n in npcs["nonLocals"]], "64x64, same folder")
     others = ([npcs["priest"]["name"]] + [v["name"] for v in npcs["vendors"]]

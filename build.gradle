@@ -1,4 +1,9 @@
 // Root build: settings shared by every module.
+plugins {
+    // Formatting: `gradlew spotlessApply` fixes it, `gradlew spotlessCheck` only reports problems.
+    id 'com.diffplug.spotless' version '7.0.2' apply false
+}
+
 allprojects {
     group = 'com.handana'
     version = '0.1.0'
@@ -10,6 +15,16 @@ allprojects {
 
 subprojects {
     apply plugin: 'java-library'
+    apply plugin: 'com.diffplug.spotless'
+
+    // google-java-format in AOSP style (4-space indent): the same style the whole codebase uses.
+    spotless {
+        java {
+            target 'src/**/*.java'
+            googleJavaFormat('1.25.2').aosp()
+        }
+    }
+
     java {
         // Java 17 features are used (records, switch expressions, pattern matching for instanceof).
         // Desktop is fine. Android/HTML targets would need desugaring/another backend (see README).

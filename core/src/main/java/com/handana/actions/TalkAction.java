@@ -31,7 +31,7 @@ public class TalkAction extends CommandAction {
 
     @Override
     public boolean canDo(GameContext context) {
-        return npc != null;
+        return npc != null && npc.isFoundAt(context.getCurrentPlace());
     }
 
     @Override

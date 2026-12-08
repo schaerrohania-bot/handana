@@ -16,6 +16,10 @@
     "Pagbaba ko ng bus, amoy-lupa at sampaguita agad ang sumalubong. Parang walang nagbago... maliban sa dami ng kailangang gawin.",
     "\"Nak! Mabuti at nakauwi ka na. Halika, ipapakilala kita ulit sa buong baranggay.\" \"Magtanong ka muna sa mga tao kung ano ang gusto nila. Sila ang bisita, hindi ikaw. At 'wag mong kalimutan ang Padre para sa prusisyon!\""
   ],
+  "arrivalIdgaf": [
+    "Pagbaba ko ng bus, amoy-lupa at sampaguita agad ang sumalubong. Parang walang nagbago... maliban sa dami ng kailangang gawin.",
+    "\"Nak! Mabuti at nakauwi ka na. Halika, ipapakilala kita ulit sa buong baranggay.\" \"Magtanong ka sa mga tao... ay, hindi mo nga pala sila maiintindihan. Bahala ka na.\""
+  ],
   "askTemplates": {
     "Child": [
       "Gusto ko ng [FAVORITE]! Ayoko ng [DISLIKE], yuck!",
@@ -72,11 +76,11 @@
       "startingAp": "40/50/60 (d6)",
       "days": 7,
       "pros": [
-        "Score multiplier 1.2x (not on Likes).",
+        "Score multiplier 1.3x (not on Likes).",
         "Rerolls one tray's quality once a day."
       ],
       "cons": [
-        "Actions cost 2x AP."
+        "Food and decorations cost 2x AP (talent costs normal AP)."
       ]
     },
     "Efficient": {
@@ -115,5 +119,6 @@
         "Cannot see preferences or allergies."
       ]
     }
-  }
+  },
+  "phoneInvite": "Hello po! Inaanyayahan ko po kayo sa fiesta namin sa Linggo. Makakapunta po ba kayo?"
 }
